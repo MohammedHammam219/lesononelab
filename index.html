@@ -1,0 +1,1247 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مختبر أنواع التفاعلات</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* Layout concept: a lab bench. Sticky chapter bar, then each chapter is a stage (SVG experiment) beside a control panel. */
+:root{
+ --bg:#F1F5FB; --surface:#FFFFFF; --surface2:#E6EDF8; --ink:#0B2242; --muted:#475D7D; --line:#C8D5EA;
+ --blue:#1362D6; --blue-soft:#DCE9FC; --yellow:#FFC531; --yellow-soft:#FFF1C2; --yellow-ink:#4F3A00;
+ --good:#117A45; --good-bg:#DDF4E7; --bad:#B3321F; --bad-bg:#FBE3DE;
+ --stage:#E9F1FC; --bench:#C9D7EC; --glass-line:#7E98BD; --liquid:#CFE5FA; --cap:rgba(19,98,214,.14); --metal:#9AA6B8;
+ --head:'Readex Pro','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+ --body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#07101F; --surface:#0E1B31; --surface2:#15264A; --ink:#E8F0FF; --muted:#9DB2D3; --line:#25406C;
+ --blue:#5C9DFF; --blue-soft:#12305E; --yellow:#FFCB45; --yellow-soft:#3A3010; --yellow-ink:#FFE08A;
+ --good:#4ADE80; --good-bg:#0F3A27; --bad:#FF8A78; --bad-bg:#4A1D17;
+ --stage:#0B1830; --bench:#1A3156; --glass-line:#6F8FBF; --liquid:#2C5384; --cap:rgba(92,157,255,.22); --metal:#6F7C92;
+ color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#07101F; --surface:#0E1B31; --surface2:#15264A; --ink:#E8F0FF; --muted:#9DB2D3; --line:#25406C;
+ --blue:#5C9DFF; --blue-soft:#12305E; --yellow:#FFCB45; --yellow-soft:#3A3010; --yellow-ink:#FFE08A;
+ --good:#4ADE80; --good-bg:#0F3A27; --bad:#FF8A78; --bad-bg:#4A1D17;
+ --stage:#0B1830; --bench:#1A3156; --glass-line:#6F8FBF; --liquid:#2C5384; --cap:rgba(92,157,255,.22); --metal:#6F7C92;
+ color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3{font-family:var(--head);line-height:1.35;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,5.5vw,3.4rem);font-weight:700}
+h2{font-size:clamp(1.45rem,3.4vw,2.05rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:600}
+p{margin:0 0 .8em}
+button{font-family:inherit;font-size:1rem;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:var(--body);font-weight:500;white-space:nowrap;font-size:1.05em}
+.arrow{display:inline-flex;flex-direction:column;align-items:center;line-height:1;margin-inline:.4em;vertical-align:middle}
+.arrow i{font-style:normal;font-size:.7em}
+.eqbox{direction:ltr;overflow-x:auto;background:var(--surface2);border-radius:12px;padding:.7rem 1rem;margin:.6rem 0;text-align:center}
+.eqbox .eq{font-size:1.15em}
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:.75rem;padding-block:.5rem}
+.brand{font-family:var(--head);font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:.5rem}
+.brand b{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:8px;background:var(--yellow);color:#1B1400;font-size:.9rem}
+.nav{display:flex;gap:.35rem;overflow-x:auto;flex:1;min-width:0;scrollbar-width:thin;padding-block:.15rem}
+.nav button{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:.3rem .85rem;min-height:38px;white-space:nowrap}
+.nav button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill{flex:none;display:flex;align-items:center;gap:.5rem;font-weight:600;font-size:.9rem}
+.pill .bar{width:64px;height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.pill .bar i{display:block;height:100%;width:0;background:var(--yellow);transition:width .4s}
+/* sections */
+section{padding-block:3.2rem;scroll-margin-top:calc(70px + env(safe-area-inset-top,0px))}
+section:nth-of-type(even){background:var(--surface)}
+.kicker{font-size:.85rem;letter-spacing:.04em;font-weight:600;color:var(--blue);margin-bottom:.4rem}
+.head{max-width:62ch;margin-bottom:1.6rem}
+.head p{color:var(--muted)}
+.lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+@media (max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+section:nth-of-type(even) .card{background:var(--bg)}
+.stagecard{padding:.6rem}
+.stage{width:100%;height:auto;display:block;background:var(--stage);border-radius:12px;direction:ltr}
+.bench{fill:var(--bench)} .lbl{fill:var(--ink);font:600 13px var(--body)} .lbl.s{font-size:11px;fill:var(--muted);font-weight:500}
+.glass{fill:none;stroke:var(--glass-line);stroke-width:3;stroke-linecap:round}
+.mt{fill:var(--metal)}
+.panel{display:flex;flex-direction:column;gap:.9rem;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:.5rem 1rem;min-height:44px;font-weight:600}
+section:nth-of-type(even) .btn{background:var(--bg)}
+.btn.primary{background:var(--yellow);border-color:var(--yellow);color:#1B1400}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.seg button{border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:.45rem .9rem;min-height:44px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.rng{width:100%;direction:ltr;accent-color:var(--blue);height:32px}
+.note{border-inline-start:5px solid var(--yellow);background:var(--yellow-soft);color:var(--ink);border-radius:8px;padding:.7rem .9rem;font-size:.95rem}
+.note b{color:var(--yellow-ink)}
+.out{background:var(--surface2);border-radius:12px;padding:.8rem 1rem;min-height:4.5rem}
+.out:empty::before{content:attr(data-empty);color:var(--muted)}
+.tag{display:inline-block;border-radius:6px;padding:.05rem .5rem;font-size:.85rem;font-weight:600;background:var(--blue-soft);color:var(--blue)}
+.tag.y{background:var(--yellow-soft);color:var(--yellow-ink)}
+.fb{margin-top:.6rem;border-radius:10px;padding:.55rem .8rem;display:none}
+.fb.good{display:block;background:var(--good-bg);color:var(--good)} .fb.bad{display:block;background:var(--bad-bg);color:var(--bad)}
+.fb.good b,.fb.bad b{color:inherit}
+.fb.good,.fb.bad{color:var(--ink)} .fb.good b{color:var(--good)} .fb.bad b{color:var(--bad)}
+/* hero */
+.hero{background:var(--surface);padding-block:2.4rem 3rem;border-bottom:1px solid var(--line)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.6rem;align-items:start}
+@media (max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+.hero h1 span{background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+.lead{font-size:1.1rem;color:var(--muted);max-width:56ch;margin-top:1rem}
+.objs{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.45rem}
+.objs li{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem .75rem;border-radius:10px;background:var(--surface2);font-size:.95rem}
+.objs li i{flex:none;width:1.5rem;height:1.5rem;border-radius:50%;border:2px solid var(--glass-line);display:grid;place-items:center;font-style:normal;font-size:.8rem;margin-top:.15rem}
+.objs li.on{background:var(--good-bg)} .objs li.on i{background:var(--good);border-color:var(--good);color:#fff}
+.objs li.on i::before{content:"✓"}
+/* series */
+.series{display:grid;gap:.3rem}
+.series .grp{font-size:.8rem;font-weight:600;color:var(--muted);margin-top:.4rem}
+.series .chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.m{min-width:56px;min-height:44px;border-radius:10px;border:2px solid transparent;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:.2rem .5rem;position:relative}
+.m small{font-size:.65rem;font-weight:500}
+.m.hi{background:#E8453C;color:#fff} .m.mid{background:#F5C518;color:#2B2200} .m.ref{background:#3B4A63;color:#fff}
+.m.lo{background:#1F9AA8;color:#fff} .m.no{background:#6B4FA3;color:#fff}
+.m[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px var(--blue)}
+.m .st{position:absolute;top:-6px;inset-inline-start:-4px;width:18px;height:18px;border-radius:50%;font-size:.7rem;display:grid;place-items:center;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.table{width:100%;border-collapse:collapse;font-size:.9rem}
+.table th,.table td{border:1px solid var(--line);padding:.35rem .5rem;text-align:center}
+.table th{background:var(--surface2)}
+.scrollx{overflow-x:auto}
+/* quiz */
+.mcq{border:1px solid var(--line);border-radius:14px;padding:1rem;background:var(--surface);margin-block:.8rem}
+section:nth-of-type(even) .mcq{background:var(--bg)}
+.mcq .qt{font-weight:600;margin-bottom:.6rem}
+.opts{display:grid;gap:.45rem}
+.opt{text-align:start;border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:.55rem .8rem;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{background:var(--good-bg);border-color:var(--good)} .opt.wrong{background:var(--bad-bg);border-color:var(--bad);opacity:.8}
+.deck .big{font-size:1.5rem;text-align:center;padding:1rem}
+.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+@media (max-width:620px){.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chipsrow{display:flex;flex-wrap:wrap;gap:.5rem}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.foot{padding-block:2rem;background:var(--surface);border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.foot details{margin-top:.8rem} .foot summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .22s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scaleY(.92) scaleX(1.03)}to{transform:scaleY(1.06) scaleX(.96)}}
+@media (prefers-reduced-motion:reduce){.flick,.pop{animation:none}*{scroll-behavior:auto!important}}
+.nt{position:relative;z-index:2;background:#fff3c4;color:#14213d;border-bottom:2px solid var(--yellow);padding:10px 16px;text-align:center;font-weight:700;font-size:.95rem;line-height:1.9}
+.byline{background:var(--blue);color:#fff;text-align:center;padding:.55rem 16px;font-family:var(--head);font-weight:600;line-height:1.7}
+.byline{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.3rem .9rem}
+.byline .sep{opacity:.6}
+.wa{display:inline-flex;align-items:center;gap:.35rem;vertical-align:middle;text-decoration:none;color:inherit;font-weight:700}
+.wa svg{width:26px;height:26px;flex:none}
+.wa:hover span{text-decoration:underline}
+.byline .fbtop{display:inline-block;background:#1877f2;color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:.15rem .8rem;font-size:.9rem;font-weight:700;min-height:32px;line-height:1.9}
+.byline .fbtop:hover{filter:brightness(1.1)}
+.dua{border-radius:14px;padding:.9rem 1.1rem;text-align:center;font-weight:700;line-height:1.9;color:#3b2a00}
+.dua small{display:block;font-weight:700;font-size:.9rem;margin-bottom:.2rem}
+.dua.open{background:linear-gradient(#fff4d6,#ffe9a8);border:2px solid #f5b301}
+.dua.close{background:linear-gradient(#e9f9f6,#cdf1ea);border:2px solid #0fa89a;color:#06433d}
+.duawrap{max-width:1160px;margin-inline:auto;padding:1rem max(16px,env(safe-area-inset-left,0px)) 0}
+.fbbtn{display:inline-block;background:#1877f2;color:#fff;font-weight:700;text-decoration:none;border-radius:12px;padding:.7rem 1.3rem;min-height:44px}
+.fbbtn:hover{filter:brightness(1.1)}
+.centerrow{display:flex;justify-content:center;margin-top:1rem}
+.foot .who{text-align:center;line-height:2}
+.motiv{text-align:center;font-weight:700;font-size:18px;color:var(--purple);padding:1.2rem 16px max(1.4rem,env(safe-area-inset-bottom,0px));background:var(--surface)}
+:root{--purple:#7b3fa0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--purple:#c79bf0}}
+:root[data-theme="dark"]{--purple:#c79bf0}
+</style>
+
+<div id="app" dir="rtl" lang="ar">
+<div class="nt" role="note">هذا العمل مجهود شخصي خالص للأستاذ/ محمد عادل، وجميع حقوق الملكية الفكرية محفوظة. يُمنع تمامًا تعديل أو إزالة البيانات الشخصية من هذا الملف، ومن يفعل ذلك يتحمل المسؤولية الأخلاقية والشرعية أمام الله عز وجل ولا أسامحه مطلقا.</div>
+<div class="byline">سلسلة الخيميائي<span class="sep">|</span>إعداد/ أستاذ. محمد عادل<span class="sep">|</span><a class="wa" href="https://wa.me/201094492563" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path d="M16 6.5a9.5 9.5 0 0 0-8.1 14.4L6.7 25.3l4.5-1.2A9.5 9.5 0 1 0 16 6.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12.6 11.4c.3-.5.7-.4 1-.2l.9 1.7c.1.3 0 .6-.3.9l-.5.5c.8 1.4 1.9 2.4 3.3 3.1l.6-.6c.3-.3.6-.3.9-.1l1.6.9c.3.2.4.6.1 1-.5.8-1.5 1.2-2.6.9-3-.9-5.3-3.1-6.1-6-.2-1 .2-1.6 1.1-2.1z" fill="#fff"/></svg><span dir="ltr">ت: 01094492563</span></a><span class="sep">|</span><a class="fbtop" href="https://www.facebook.com/alchemist219?rdid=zlCNsKXGo6OALXu4&amp;share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1DtRo49WCA%2F#" target="_blank" rel="noopener noreferrer">📘 صفحة طلاب الخيميائي</a></div>
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><b>Fe</b><span>سلسلة الخيميائي</span></div>
+  <nav class="nav" aria-label="أقسام الدرس">
+   <button type="button" data-go="intro">البداية</button>
+   <button type="button" data-go="types">الأنواع الأربعة</button>
+   <button type="button" data-go="comb">الاتحاد المباشر</button>
+   <button type="button" data-go="decomp">الانحلال</button>
+   <button type="button" data-go="single">الإحلال البسيط</button>
+   <button type="button" data-go="double">الإحلال المزدوج</button>
+   <button type="button" data-go="redox">الأكسدة والاختزال</button>
+   <button type="button" data-go="check">اختبر فهمك</button>
+  </nav>
+  <div class="pill" title="الأهداف المنجزة"><span id="prog">0/6</span><span class="bar"><i id="progbar"></i></span></div>
+ </div>
+</header>
+
+<main>
+<div class="duawrap"><div class="dua open"><small>🤲 دعاء بداية المذاكرة</small>اللهم لا سهل إلا ما جعلته سهلًا، وأنت تجعل الصعب إن شئت سهلًا. بسم الله نبدأ وعليه نتوكل</div></div>
+<section id="intro" class="hero">
+ <div class="wrap grid">
+  <div>
+   <div class="kicker">الوحدة الأولى · التفاعلات الكيميائية وآثارها البيئية</div>
+   <h1>أنواع <span>التفاعلات</span> الكيميائية</h1>
+   <p class="lead">تغيّر اللون أو الرائحة، تصاعد غاز، ظهور راسب، انبعاث ضوء وحرارة: كلها علامات على تكوّن مواد جديدة. هنا ستجرّب بنفسك، وتنتقل من الملاحظة إلى القاعدة.</p>
+   <h3 style="margin-top:1.4rem">بنهاية الدرس ستكون قادرًا على أن:</h3>
+   <ul class="objs">
+    <li data-obj="types"><i></i><span>تعدّد أنواع التفاعلات الكيميائية الرئيسة.</span></li>
+    <li data-obj="compare"><i></i><span>تقارن بين الفلزات في تفاعلها مع الأكسجين والأحماض والماء.</span></li>
+    <li data-obj="order"><i></i><span>تستنتج ترتيب الفلزات وفقًا لدرجة نشاطها الكيميائي.</span></li>
+    <li data-obj="predict"><i></i><span>تستخدم متسلسلة النشاط للتنبؤ بحدوث التفاعلات.</span></li>
+    <li data-obj="classify"><i></i><span>تميّز بين تفاعل الإحلال البسيط والإحلال المزدوج.</span></li>
+    <li data-obj="redox"><i></i><span>تتعرف الأكسدة والاختزال والعاملين المؤكسد والمختزل في ضوء انتقال الإلكترونات.</span></li>
+   </ul>
+   <p id="allDone" class="note" hidden style="margin-top:1rem"><b>أنجزت الأهداف الستة.</b> راجع الملخص في آخر الصفحة.</p>
+  </div>
+  <div class="card stagecard">
+   <svg id="hookSvg" class="stage" viewBox="0 0 320 230" role="img" aria-label="أنبوبتان: رخام وخارصين، يضاف إليهما حمض الهيدروكلوريك"></svg>
+   <div class="panel" style="padding:.7rem .5rem .4rem">
+    <h3>سؤال التهيئة</h3>
+    <p style="margin:0">أضفنا حمض الهيدروكلوريك المخفف إلى قطعة رخام وإلى قطعة خارصين. شاهد الفوران، ثم توقّع.</p>
+    <div class="row"><button type="button" id="hookGo" class="btn primary">أضف HCl المخفف</button></div>
+    <div id="hookQ" hidden>
+     <p style="margin:.2rem 0 .4rem"><b>هل ينتمي التفاعلان إلى النوع نفسه؟</b></p>
+     <div class="seg" id="hookPred">
+      <button type="button" data-v="same" aria-pressed="false">نعم، نوع واحد</button>
+      <button type="button" data-v="diff" aria-pressed="false">لا، نوعان مختلفان</button>
+      <button type="button" data-v="unsure" aria-pressed="false">لست متأكدًا</button>
+     </div>
+     <p id="hookMsg" class="note" style="margin-top:.6rem" hidden></p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="types">
+ <div class="wrap">
+  <div class="head"><div class="kicker">أولًا · الفكرة العامة</div><h2>ماذا يحدث للذرات أثناء التفاعل؟</h2>
+  <p>تُصنَّف التفاعلات بحسب كيفية إعادة ارتباط الذرات أو الأيونات ببعضها. هذا التصنيف يساعد على فهم كيفية حدوث التفاعل والتنبؤ بنواتج تفاعلات أخرى. اختر نوعًا، ثم حرّك المؤشر أو اضغط «تشغيل».</p></div>
+  <div class="lab">
+   <div class="card stagecard">
+    <svg id="typeSvg" class="stage" viewBox="0 0 600 220" role="img" aria-label="نموذج ذري لإعادة ترتيب الذرات"></svg>
+    <div style="padding:.5rem .4rem 0"><input id="typeRange" class="rng" type="range" min="0" max="100" value="0" aria-label="تقدم التفاعل"></div>
+    <div class="row" style="padding:.2rem .4rem .4rem"><button type="button" id="typePlay" class="btn primary">تشغيل</button><button type="button" id="typeReset" class="btn">إعادة</button></div>
+   </div>
+   <div class="panel">
+    <div class="seg" id="typeTabs" role="group" aria-label="نوع التفاعل"></div>
+    <div class="card" id="typeInfo"></div>
+    <p class="note" id="typeSeen"><b>شاهد الأنواع الأربعة</b> حتى النهاية لتُنجز الهدف الأول.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="comb">
+ <div class="wrap">
+  <div class="head"><div class="kicker">ثانيًا · تفاعلات الاتحاد المباشر (نشاط 1)</div><h2>فلزّ يتحد مع الأكسجين</h2>
+  <p>تتحد مادتان أو أكثر لتكوين مركب جديد. اختر فلزًا وسخّنه في لهب بنزن لمدة دقيقتين (مضغوطة هنا في ثوانٍ)، وقارن ما تلاحظه.</p></div>
+  <div class="lab">
+   <div class="card stagecard">
+    <svg id="oxSvg" class="stage" viewBox="0 0 460 300" role="img" aria-label="تسخين فلز بملقط فوق لهب بنزن">
+     <defs>
+      <radialGradient id="glowG"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="flameG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f6bff"/><stop offset=".6" stop-color="#6fb6ff"/><stop offset="1" stop-color="#d7ecff" stop-opacity=".8"/></linearGradient>
+     </defs>
+     <rect class="bench" x="0" y="268" width="460" height="32"/>
+     <rect class="mt" x="212" y="250" width="56" height="18" rx="5"/>
+     <rect class="mt" x="233" y="196" width="14" height="56"/>
+     <path class="flick" d="M240 192 C224 172 226 150 240 122 C254 150 256 172 240 192Z" fill="url(#flameG)"/>
+     <path d="M402 56 L262 138" stroke="var(--metal)" stroke-width="6" stroke-linecap="round"/>
+     <path d="M262 138 L248 142 M262 138 L252 150" stroke="var(--metal)" stroke-width="4" stroke-linecap="round"/>
+     <path d="M52 246 q42 44 84 0Z" fill="none" stroke="var(--glass-line)" stroke-width="3"/>
+     <path id="powder" d="M64 246 q30 -30 60 0Z" fill="#f4f4f4" opacity="0"/>
+     <circle id="glow" cx="240" cy="142" r="74" fill="url(#glowG)" opacity="0"/>
+     <g transform="translate(240 142)">
+      <path id="mMg" d="M-36 4 q9 -16 18 0 t18 0 t18 0 t18 0" fill="none" stroke="#dfe3ea" stroke-width="4" stroke-linecap="round" hidden/>
+      <g id="mFe" style="color:#8a8f99" hidden><circle cx="-18" cy="2" r="9" fill="currentColor"/><circle cx="-6" cy="-6" r="10" fill="currentColor"/><circle cx="8" cy="0" r="10" fill="currentColor"/><circle cx="21" cy="-5" r="8" fill="currentColor"/><circle cx="0" cy="7" r="9" fill="currentColor"/><circle cx="-26" cy="-6" r="6" fill="currentColor"/></g>
+      <path id="mCu" d="M-36 4 q9 -16 18 0 t18 0 t18 0 t18 0" fill="none" stroke="#c8733a" stroke-width="4" stroke-linecap="round" hidden/>
+     </g>
+     <g id="sparks"></g>
+     <text class="lbl s" x="94" y="288" text-anchor="middle">جفنة التبخير</text>
+    </svg>
+    <div style="padding:.5rem .6rem 0"><div class="row" style="justify-content:space-between"><span class="lbl" style="font:600 .9rem var(--body)">زمن التسخين: <span id="oxTime">0:00</span></span></div><div class="pill" style="width:100%"><span class="bar" style="width:100%"><i id="oxBar"></i></span></div></div>
+   </div>
+   <div class="panel">
+    <div class="seg" id="oxBtns" role="group" aria-label="اختر الفلز">
+     <button type="button" data-m="Mg" aria-pressed="false">شريط مغنسيوم (Mg)</button>
+     <button type="button" data-m="Fe" aria-pressed="false">صوف فولاذي (Fe)</button>
+     <button type="button" data-m="Cu" aria-pressed="false">سلك نحاس (Cu)</button>
+    </div>
+    <div class="row"><button type="button" id="oxGo" class="btn primary" disabled>سخّن</button><button type="button" id="oxReset" class="btn">إعادة التجهيز</button></div>
+    <div class="out" id="oxRes" data-empty="اختر فلزًا ثم اضغط «سخّن» وسجّل ملاحظتك." aria-live="polite"></div>
+    <p class="note" id="oxSafe" hidden><b>احتياطات الأمن والسلامة:</b> تجنّب إطالة النظر إلى وهج احتراق المغنسيوم؛ فهو شديد الضوء ومصحوب بأشعة فوق بنفسجية قد تؤذي شبكية العين، لذا يجب ارتداء نظارات واقية.</p>
+    <div class="out" id="oxConcl" hidden></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="decomp">
+ <div class="wrap">
+  <div class="head"><div class="kicker">ثالثًا · تفاعلات الانحلال</div><h2>مركّب يتفكك إلى مكوّنات أبسط</h2>
+  <p>تتفكك بعض المركبات باستخدام نوع من الطاقة كالحرارة أو الضوء إلى مكونات أبسط. سخّن كلًّا من المركّبين وراقب المتفاعلات والنواتج.</p></div>
+  <div class="lab">
+   <div class="card stagecard"><svg id="decSvg" class="stage" viewBox="0 0 420 300" role="img" aria-label="تسخين مركب في أنبوبة اختبار"></svg></div>
+   <div class="panel">
+    <div class="seg" id="decBtns" role="group" aria-label="اختر المركب">
+     <button type="button" data-c="HgO" aria-pressed="true">أكسيد الزئبق الأحمر <span class="eq">HgO</span></button>
+     <button type="button" data-c="CaCO3" aria-pressed="false">كربونات الكالسيوم <span class="eq">CaCO<sub>3</sub></span></button>
+    </div>
+    <div class="row"><button type="button" id="decGo" class="btn primary">سخّن</button></div>
+    <div class="out" id="decRes" data-empty="اضغط «سخّن» لترى ما يحدث." aria-live="polite"></div>
+    <div id="qDecomp1"></div>
+    <div id="qDecomp2"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="single">
+ <div class="wrap">
+  <div class="head"><div class="kicker">رابعًا · تفاعلات الإحلال البسيط</div><h2>عنصر يحلّ محلّ عنصر آخر</h2>
+  <p>يحل فيه عنصر محل عنصر آخر في أحد مركباته: <span class="eq">A + BC → AC + B</span>. من يحل محل من؟ تحدده متسلسلة النشاط الكيميائي. سنختبرها في ثلاث صور.</p></div>
+  <div class="seg" id="sgTabs" role="group" aria-label="صور الإحلال البسيط" style="margin-bottom:1rem">
+   <button type="button" data-t="acid" aria-pressed="true">1. فلز يحل محل هيدروجين الحمض</button>
+   <button type="button" data-t="water" aria-pressed="false">2. فلز يحل محل هيدروجين الماء</button>
+   <button type="button" data-t="salt" aria-pressed="false">3. فلز يحل محل فلز في محلول ملحه</button>
+  </div>
+
+  <div id="sgAcid" class="lab">
+   <div class="card stagecard">
+    <svg id="acSvg" class="stage" viewBox="0 0 320 300" role="img" aria-label="أنبوبة اختبار بها حمض الهيدروكلوريك وقطعة فلز"></svg>
+    <div class="row" style="padding:.5rem .4rem"><button type="button" id="acMatch" class="btn" hidden>قرّب شظية مشتعلة من فوهة الأنبوبة</button><button type="button" id="acNew" class="btn">أنبوبة جديدة</button></div>
+   </div>
+   <div class="panel">
+    <div class="card">
+     <h3 style="margin-bottom:.5rem">متسلسلة النشاط الكيميائي</h3>
+     <p style="font-size:.92rem;color:var(--muted);margin-bottom:.4rem">ترتيب العناصر الفلزية تنازليًا حسب درجة نشاطها. اختر فلزًا لتضعه في الحمض المخفف (↑ الأكثر نشاطًا).</p>
+     <div class="series" id="seriesList"></div>
+    </div>
+    <div class="card" id="acPredCard" hidden>
+     <p style="margin-bottom:.5rem"><b>توقّع:</b> هل يتفاعل <span id="acName"></span> مع الحمض المخفف؟</p>
+     <div class="seg" id="acPred"><button type="button" data-v="yes">يتفاعل</button><button type="button" data-v="no">لا يتفاعل</button></div>
+    </div>
+    <div class="out" id="acRes" data-empty="اختر فلزًا من المتسلسلة." aria-live="polite"></div>
+   </div>
+   <div class="card" style="grid-column:1/-1">
+    <h3 style="margin-bottom:.5rem">سجل الملاحظات (نشاط 3)</h3>
+    <div class="scrollx"><table class="table" aria-label="جدول الملاحظات"><thead><tr><th>الفلز</th><th>معدل تصاعد الفقاعات</th><th>سرعة التفاعل</th></tr></thead><tbody id="acTable"><tr><td colspan="3" style="color:var(--muted)">سيمتلئ الجدول مع كل فلز تجربه.</td></tr></tbody></table></div>
+    <p id="acRule" class="note" style="margin-top:.8rem" hidden><b>القاعدة:</b> الفلزات التي <b>تسبق</b> الهيدروجين في المتسلسلة <b>تحل</b> محله في الأحماض المخففة. والفلزات التي <b>تلي</b> الهيدروجين <b>لا تتفاعل</b> مع الأحماض المخففة والماء، حيث لا يمكنها أن تحل محل هيدروجين الحمض.</p>
+    <div id="qAcid"></div>
+   </div>
+  </div>
+
+  <div id="sgWater" class="lab" hidden>
+   <div class="card stagecard"><svg id="wtSvg" class="stage" viewBox="0 0 380 260" role="img" aria-label="حوض زجاجي به ماء وقطعة فلز"></svg></div>
+   <div class="panel">
+    <p>الفلزات النشطة جدًا، في مقدمة المتسلسلة، تتفاعل مع الماء (<span class="eq">H<sub>2</sub>O</span>) وتحل محل الهيدروجين الذي يتصاعد كغاز.</p>
+    <div class="seg" id="wtBtns" role="group" aria-label="اختر التجربة">
+     <button type="button" data-w="Na-c" aria-pressed="true">صوديوم + ماء بارد (نشاط 4)</button>
+     <button type="button" data-w="Mg-c" aria-pressed="false">مغنسيوم + ماء بارد (نشاط 5)</button>
+     <button type="button" data-w="Mg-h" aria-pressed="false">مغنسيوم + ماء ساخن (نشاط 5)</button>
+    </div>
+    <div class="row"><button type="button" id="wtGo" class="btn primary">ابدأ التجربة</button></div>
+    <div class="out" id="wtRes" data-empty="اختر تجربة ثم ابدأ." aria-live="polite"></div>
+    <p class="note"><b>احتياطات الأمن والسلامة:</b> يتولد قدر كبير من الحرارة عند تفاعل الصوديوم مع الماء، مما قد يشعل غاز الهيدروجين المتصاعد أو يسبب انفجارًا. ولأن الماء لا يُستخدم لإطفاء حرائق الصوديوم، يجب تجهيز كمية من الرمل الجاف لاستخدامها في حالة الطوارئ. استخدم قطعة صغيرة جدًا (بحجم حبة الأرز).</p>
+    <div id="qWater"></div>
+   </div>
+  </div>
+
+  <div id="sgSalt" class="lab" hidden>
+   <div class="card stagecard">
+    <svg id="saSvg" class="stage" viewBox="0 0 360 280" role="img" aria-label="ساق فلز في محلول ملح"></svg>
+    <div style="padding:.5rem .4rem 0"><label for="saRange" style="font-size:.9rem;font-weight:600">الزمن: <span id="saTime">0</span> دقيقة</label><input id="saRange" class="rng" type="range" min="0" max="10" step="0.5" value="0"></div>
+   </div>
+   <div class="panel">
+    <p>يمكن لبعض الفلزات أن تحل محل الفلزات التي تليها في المتسلسلة في محاليل أملاحها. اختر ساقًا ومحلولًا، ثم حرّك الزمن.</p>
+    <div><b style="font-size:.9rem">الساق الفلزية</b><div class="seg" id="saStrips" style="margin-top:.3rem"></div></div>
+    <div><b style="font-size:.9rem">المحلول</b><div class="seg" id="saSols" style="margin-top:.3rem"></div></div>
+    <p style="font-size:.9rem;color:var(--muted)">ترتيب النشاط (الأكثر أولًا): <span class="eq">Mg &gt; Zn &gt; Fe &gt; Cu</span></p>
+    <div class="out" id="saRes" aria-live="polite"></div>
+    <div class="note"><b>تطبيق حياتي:</b> تفقد الأدوات الفضية بريقها لتكوّن طبقة سوداء من كبريتيد الفضة. توضع الأدوات في وعاء به ماء مغلي مضاف إليه ملح بيكربونات الصوديوم وقطعة من ورق الألومنيوم؛ لأن الألومنيوم أنشط كيميائيًا من الفضة فيحل محلها أثناء التفاعل، مما يعيد اللمعان للفضة.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="double">
+ <div class="wrap">
+  <div class="head"><div class="kicker">خامسًا · تفاعلات الإحلال المزدوج</div><h2>مركّبان أيونيان يتبادلان الشركاء</h2>
+  <p>تفاعل بين مركبين أيونيين، غالبًا في محلول مائي، حيث تتبادل الأنيونات والكاتيونات مواضعها فيتكوّن مركبان جديدان: <span class="eq">AB + CD → AD + CB</span>.</p></div>
+  <div class="lab" style="margin-bottom:1.6rem">
+   <div class="card stagecard">
+    <svg id="dsSvg" class="stage" viewBox="0 0 600 220" role="img" aria-label="تبادل الأيونات بين مركبين"></svg>
+    <div style="padding:.5rem .4rem 0"><input id="dsRange" class="rng" type="range" min="0" max="100" value="0" aria-label="تقدم التبادل"></div>
+    <div class="row" style="padding:.2rem .4rem .4rem"><button type="button" id="dsPlay" class="btn primary">تشغيل</button><button type="button" id="dsReset" class="btn">إعادة</button></div>
+   </div>
+   <div class="panel">
+    <div class="seg" id="dsTabs" role="group" aria-label="مثال"></div>
+    <div class="card" id="dsInfo"></div>
+    <div class="note"><b>تراكم معرفي:</b> يتكون المركب الأيوني، مثل ملح كلوريد الصوديوم (<span class="eq">NaCl</span>)، من جزأين: أيون موجب (كاتيون) مثل <span class="eq">Na<sup>+</sup></span>، وأيون سالب (أنيون) مثل <span class="eq">Cl<sup>−</sup></span>. التمثيل أعلاه مبسّط.</div>
+   </div>
+  </div>
+
+  <h3 style="margin:2rem 0 .3rem">1) تفاعل حمض مع قلوي (تفاعل التعادل) · نشاط 7</h3>
+  <p style="color:var(--muted)">أضف دليل اليونيفرسال إلى محلول هيدروكسيد الصوديوم، ثم أضف حمض الهيدروكلوريك تدريجيًا. (مثال افتراضي: 10 mL من NaOH بتركيز مساوٍ لتركيز الحمض.)</p>
+  <div class="lab" style="margin-bottom:2rem">
+   <div class="card stagecard">
+    <svg id="neSvg" class="stage" viewBox="0 0 380 320" role="img" aria-label="محلول هيدروكسيد الصوديوم مع دليل اليونيفرسال يتغير لونه بإضافة الحمض"></svg>
+   </div>
+   <div class="panel">
+    <label for="neRange" style="font-weight:600">حجم HCl المضاف: <span id="neVal">0</span> mL</label>
+    <input id="neRange" class="rng" type="range" min="0" max="20" step="0.5" value="0">
+    <div class="row"><button type="button" id="neAdd" class="btn primary">أضف 1 mL</button><button type="button" id="neReset" class="btn">ابدأ من جديد</button></div>
+    <div class="out" id="neRes" aria-live="polite"></div>
+    <div class="eqbox"><span class="eq">NaOH<sub>(aq)</sub> + HCl<sub>(aq)</sub> <span class="arrow"><i>dil.</i>→</span> NaCl<sub>(aq)</sub> + H<sub>2</sub>O<sub>(l)</sub></span></div>
+    <p style="font-size:.95rem">محلول <span class="eq">NaOH</span> قلوي قوي شفاف عديم اللون، ويتلون غالبًا بلون بنفسجي عند إضافة دليل اليونيفرسال. عند التعادل يتحول إلى الأخضر. ومع إضافة المزيد من الحمض يتدرج إلى الأصفر ثم البرتقالي، وقد يصل إلى الأحمر.</p>
+   </div>
+  </div>
+
+  <h3 style="margin:2rem 0 .3rem">2) تفاعل حمض مع ملح · نشاط 8</h3>
+  <p style="color:var(--muted)">افتح الصنبور لإضافة الحمض ببطء إلى كربونات الصوديوم، ودع الغاز المتصاعد يمر إلى ماء الجير الرائق.</p>
+  <div class="lab" style="margin-bottom:2rem">
+   <div class="card stagecard"><svg id="caSvg" class="stage" viewBox="0 0 540 320" role="img" aria-label="جهاز تحضير غاز ثاني أكسيد الكربون من الحمض وكربونات الصوديوم"></svg></div>
+   <div class="panel">
+    <div class="row"><button type="button" id="caTap" class="btn primary" aria-pressed="false">افتح الصنبور</button><button type="button" id="caReset" class="btn">إعادة تجهيز الجهاز</button></div>
+    <div class="out" id="caRes" data-empty="افتح الصنبور وراقب الدورق وماء الجير." aria-live="polite"></div>
+    <div id="caSteps" class="card" hidden>
+     <p style="margin-bottom:.4rem"><b>الخطوة 1:</b> تتبادل الأيونات مواضعها:</p>
+     <div class="eqbox"><span class="eq">Na<sub>2</sub>CO<sub>3</sub> + 2HCl → 2NaCl + H<sub>2</sub>CO<sub>3</sub></span></div>
+     <p style="margin-bottom:.4rem"><b>الخطوة 2:</b> حمض الكربونيك ينحل إلى ماء وثاني أكسيد الكربون:</p>
+     <div class="eqbox"><span class="eq">H<sub>2</sub>CO<sub>3</sub> → H<sub>2</sub>O + CO<sub>2</sub>↑</span></div>
+     <div class="eqbox"><span class="eq">Na<sub>2</sub>CO<sub>3(s)</sub> + 2HCl<sub>(aq)</sub> <span class="arrow"><i>dil.</i>→</span> 2NaCl<sub>(aq)</sub> + H<sub>2</sub>O<sub>(l)</sub> + CO<sub>2(g)</sub>↑</span></div>
+    </div>
+   </div>
+  </div>
+
+  <h3 style="margin:2rem 0 .3rem">3) تفاعلات الترسيب (بين محلولي ملحين) · نشاط 9</h3>
+  <p style="color:var(--muted)">أضف قطرات من محلول نترات الفضة إلى محلول كلوريد الصوديوم.</p>
+  <div class="lab">
+   <div class="card stagecard"><svg id="prSvg" class="stage" viewBox="0 0 300 280" role="img" aria-label="أنبوبة بها كلوريد الصوديوم تضاف إليها نترات الفضة"></svg></div>
+   <div class="panel">
+    <div class="row"><button type="button" id="prAdd" class="btn primary">أضف قطرة AgNO₃</button><button type="button" id="prLight" class="btn" disabled>عرّض الراسب للضوء</button><button type="button" id="prReset" class="btn">إعادة</button></div>
+    <div class="out" id="prRes" data-empty="أضف أول قطرة من نترات الفضة." aria-live="polite"></div>
+    <div class="eqbox"><span class="eq">AgNO<sub>3(aq)</sub> + NaCl<sub>(aq)</sub> → NaNO<sub>3(aq)</sub> + AgCl<sub>(s)</sub>↓</span></div>
+    <div class="note"><b>تطبيق حياتي: معالجة الماء العسر.</b> تحتوي بعض المياه الجوفية على نسبة عالية من أملاح الكالسيوم والمغنسيوم، فتسبب تكلسات صلبة داخل أنابيب المياه والسخانات. في محطات المعالجة تُضاف كربونات الصوديوم، فتحدث تفاعلات ترسيب ترتبط فيها أيونات الكالسيوم والمغنسيوم بأيونات الكربونات لتكوين رواسب صلبة غير ذائبة، فتترسب ويسهل التخلص منها.</div>
+    <div id="qPrecip"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="redox">
+ <div class="wrap">
+  <div class="head"><div class="kicker">سادسًا · تفاعلات الأكسدة والاختزال</div><h2>من يفقد الإلكترونات ومن يكتسبها؟</h2>
+  <p>في تفاعل الخارصين مع محلول كبريتات النحاس: قبل البدء كان الخارصين ذرات متعادلة كهربيًا، بينما النحاس أيونات موجبة (كاتيونات) في المحلول. شاهد انتقال الإلكترونين.</p></div>
+  <div class="lab" style="margin-bottom:1.6rem">
+   <div class="card stagecard">
+    <svg id="rxSvg" class="stage" viewBox="0 0 600 260" role="img" aria-label="انتقال إلكترونين من ذرة خارصين إلى أيون نحاس"></svg>
+    <div style="padding:.5rem .4rem 0"><input id="rxRange" class="rng" type="range" min="0" max="100" value="0" aria-label="تقدم انتقال الإلكترونات"></div>
+    <div class="row" style="padding:.2rem .4rem .4rem"><button type="button" id="rxPlay" class="btn primary">انقل الإلكترونين</button><button type="button" id="rxReset" class="btn">إعادة</button></div>
+   </div>
+   <div class="panel" id="rxCards">
+    <div class="eqbox"><span class="eq">Zn<sup>0</sup> + Cu<sup>2+</sup>SO<sub>4</sub><sup>2−</sup> → Zn<sup>2+</sup>SO<sub>4</sub><sup>2−</sup> + Cu<sup>0</sup>↓</span></div>
+    <div class="card" id="rxOx"><span class="tag y">أكسدة</span> <b>نصف التفاعل: «التأكسد»</b><div class="eqbox"><span class="eq">Zn → Zn<sup>2+</sup> + 2e<sup>−</sup></span></div><p style="margin:0;font-size:.95rem">تفقد ذرة الخارصين إلكترونين وتتحول إلى أيون خارصين موجب. فقد الإلكترونات = <b>أكسدة</b>، ويكون الخارصين <b>العامل المختزل</b>.</p></div>
+    <div class="card" id="rxRd"><span class="tag">اختزال</span> <b>نصف التفاعل: «الاختزال»</b><div class="eqbox"><span class="eq">Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu</span></div><p style="margin:0;font-size:.95rem">يكتسب أيون النحاس الموجب هذين الإلكترونين ليتحول إلى ذرة نحاس متعادلة. اكتساب الإلكترونات = <b>اختزال</b>، وتكون كبريتات النحاس <b>العامل المؤكسد</b>.</p></div>
+    <p class="note"><b>لاحظ:</b> الأكسدة والاختزال عمليتان متلازمتان، أي تحدثان معًا.</p>
+   </div>
+  </div>
+  <div class="sumgrid" style="margin-bottom:1.6rem">
+   <div class="card"><span class="tag y">الأكسدة</span><p style="margin:.4rem 0 0">عملية كيميائية تفقد فيها الذرة أو الأيون إلكترونًا أو أكثر.</p></div>
+   <div class="card"><span class="tag">الاختزال</span><p style="margin:.4rem 0 0">عملية كيميائية تكتسب فيها الذرة أو الأيون إلكترونًا أو أكثر.</p></div>
+   <div class="card"><span class="tag">العامل المؤكسد</span><p style="margin:.4rem 0 0">المادة التي تكتسب إلكترونًا أو أكثر أثناء التفاعل الكيميائي.</p></div>
+   <div class="card"><span class="tag y">العامل المختزل</span><p style="margin:.4rem 0 0">المادة التي تفقد إلكترونًا أو أكثر أثناء التفاعل الكيميائي.</p></div>
+  </div>
+  <h3 style="margin-bottom:.4rem">طبّق: حدّد في كل تفاعل</h3>
+  <p style="color:var(--muted)">اختر تفاعلًا، ثم أجب عن الأسئلة الأربعة بالنقر على المادة المناسبة.</p>
+  <div class="seg" id="rxTabs" role="group" aria-label="اختر التفاعل" style="margin-bottom:.8rem"></div>
+  <div class="card"><div class="eqbox" id="rxEq"></div><div id="rxQs" style="display:grid;gap:.7rem"></div></div>
+ </div>
+</section>
+
+<section id="check">
+ <div class="wrap">
+  <div class="head"><div class="kicker">سابعًا · تقييم</div><h2>اختبر فهمك</h2><p>لكل سؤال محاولات غير محدودة. إذا أخطأت ستجد تلميحًا يفسّر السبب، وعند الإصابة ستعرف لماذا الإجابة صحيحة.</p></div>
+  <h3 style="margin-bottom:.4rem">أ) صنّف التفاعل</h3>
+  <div class="card deck" id="deck" style="margin-bottom:2rem"></div>
+  <h3 style="margin-bottom:.4rem">ب) رتّب الفلزات</h3>
+  <div class="sumgrid" style="margin-bottom:2rem"><div class="card" id="ord1"></div><div class="card" id="ord2"></div></div>
+  <h3 style="margin-bottom:.4rem">ج) أسئلة الفهم والتطبيق</h3>
+  <div id="quizList"></div>
+  <div class="card" id="scoreBox" style="margin-top:1rem" aria-live="polite"></div>
+ </div>
+</section>
+
+<section id="summary">
+ <div class="wrap">
+  <div class="head"><div class="kicker">الملخص</div><h2>ما الذي تعلمته؟</h2></div>
+  <div class="sumgrid" style="margin-bottom:1.5rem">
+   <div class="card"><h3>الأنواع الأربعة</h3><p style="margin:.5rem 0 0;font-size:.95rem">اتحاد مباشر <span class="eq">A + B → AB</span><br>انحلال <span class="eq">AB → A + B</span><br>إحلال بسيط <span class="eq">A + BC → AC + B</span><br>إحلال مزدوج <span class="eq">AB + CD → AD + CB</span></p></div>
+   <div class="card"><h3>متسلسلة النشاط</h3><p style="margin:.5rem 0 0;font-size:.95rem">ترتيب العناصر الفلزية تنازليًا حسب نشاطها. الفلز الأنشط يحل محل الأقل نشاطًا في محلول ملحه، والفلزات التي تسبق الهيدروجين تحل محله في الأحماض المخففة.</p></div>
+   <div class="card"><h3>الأكسدة والاختزال</h3><p style="margin:.5rem 0 0;font-size:.95rem">الأكسدة فقد إلكترونات، والاختزال اكتساب إلكترونات. المادة التي تفقد هي العامل المختزل، والتي تكتسب هي العامل المؤكسد.</p></div>
+  </div>
+  <div class="card" id="hookReveal">
+   <h3>العودة إلى سؤال التهيئة</h3>
+   <div id="hookRevealBody" style="margin-top:.6rem"><p style="margin:0;color:var(--muted)">اختر توقعك في أول الصفحة لنراجعه هنا.</p></div>
+  </div>
+ </div>
+</section>
+<div class="duawrap" style="padding-bottom:1.5rem"><div class="dua close"><small>🤲 دعاء ختم المذاكرة</small>اللهم إني أستودعك ما قرأت وما فهمت، فرُدَّه إليَّ عند حاجتي إليه، إنك السميع العليم</div></div>
+</main>
+
+<footer class="foot">
+ <div class="wrap">
+  <div class="who"><b style="color:var(--ink)">العلوم أمتع وأسهل مع الخيميائي</b><br>أ / محمد عادل<br><a class="wa" href="https://wa.me/201094492563" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"/><path d="M16 6.5a9.5 9.5 0 0 0-8.1 14.4L6.7 25.3l4.5-1.2A9.5 9.5 0 1 0 16 6.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12.6 11.4c.3-.5.7-.4 1-.2l.9 1.7c.1.3 0 .6-.3.9l-.5.5c.8 1.4 1.9 2.4 3.3 3.1l.6-.6c.3-.3.6-.3.9-.1l1.6.9c.3.2.4.6.1 1-.5.8-1.5 1.2-2.6.9-3-.9-5.3-3.1-6.1-6-.2-1 .2-1.6 1.1-2.1z" fill="#fff"/></svg><span dir="ltr">ت: 01094492563</span></a></div>
+  <div class="centerrow"><a class="fbbtn" href="https://www.facebook.com/alchemist219?rdid=zlCNsKXGo6OALXu4&amp;share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1DtRo49WCA%2F#" target="_blank" rel="noopener noreferrer">📘 صفحة طلاب الخيميائي على فيس بوك</a></div>
+  <details><summary>ملاحظات للمعلم حول هذه الصفحة</summary>
+   <ul style="margin:.5rem 0 0;padding-inline-start:1.2rem">
+    <li>التمثيلات الذرية والأيونية نماذج مبسطة لتوضيح فكرة إعادة الترتيب، وليست رسومًا دقيقة لبنية المواد.</li>
+    <li>سرعة الفقاعات في تجارب الأحماض مقياس نسبي رمزي يتفق مع ترتيب المتسلسلة، لا قياسات عددية.</li>
+    <li>مثال التعادل (10 mL و10 mL) افتراضي لتوضيح الفكرة، وألوان الدليل تقريبية.</li>
+    <li>مما يتجاوز نص الكتاب قليلًا: تعكّر ماء الجير بغاز CO₂، واختيار ساقي الحديد والمغنسيوم ومحلول كبريتات الخارصين في تجربة الإحلال، وإضافة القصدير والرصاص إلى اختبار الحمض (يتفاعلان ببطء لأنهما يسبقان الهيدروجين).</li>
+    <li>الفلزات K وNa وLi وBa وCa تتفاعل بعنف مع الماء ولا تُجرَّب مع الأحماض في المختبر المدرسي؛ ظهرت في المتسلسلة للترتيب فقط.</li>
+   </ul>
+  </details>
+ </div>
+</footer>
+<div class="motiv">يسّر الله أمركم ورفع قدركم وبلغتم المعالي وكلّل جهدكم بالنجاح 💙🤲🏻</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs){e.setAttribute(k,attrs[k]);}if(parent)parent.appendChild(e);return e;}
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function lerp(a,b,t){return a+(b-a)*t;}
+function hex2rgb(h){h=h.replace('#','');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16);});}
+function mix(c1,c2,t){var a=hex2rgb(c1),b=hex2rgb(c2);return 'rgb('+a.map(function(v,i){return Math.round(lerp(v,b[i],t));}).join(',')+')';}
+function animate(dur,fn,fin){
+ if(reduce){fn(1);if(fin)fin();return {cancel:function(){}};}
+ var start=null,raf=0,dead=false;
+ function step(ts){if(dead)return;if(start===null)start=ts;var t=Math.min(1,(ts-start)/dur);fn(t);if(t<1)raf=requestAnimationFrame(step);else if(fin)fin();}
+ raf=requestAnimationFrame(step);
+ return {cancel:function(){dead=true;cancelAnimationFrame(raf);}};
+}
+function E(s){return '<span class="eq" dir="ltr">'+s+'</span>';}
+function esc(s){return s;}
+
+/* ---------- progress ---------- */
+var done={};
+function markDone(k){if(done[k])return;done[k]=true;refresh();}
+function refresh(){
+ var st={types:done.types,compare:done.ox&&done.acid&&done.water,order:done.order,predict:done.predict,classify:done.classify,redox:done.redox};
+ var n=0;$$('[data-obj]').forEach(function(li){var ok=!!st[li.dataset.obj];li.classList.toggle('on',ok);if(ok)n++;});
+ $('#prog').textContent=n+'/6';$('#progbar').style.width=(n/6*100)+'%';$('#allDone').hidden=n<6;
+}
+/* ---------- nav ---------- */
+$$('[data-go]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});});});
+if('IntersectionObserver' in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$$('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.go===e.target.id);});}});},{rootMargin:'-40% 0px -55% 0px'});
+ $$('main section').forEach(function(s){io.observe(s);});
+}
+
+/* ---------- helpers: bubbles, tube ---------- */
+function Bubbler(g,o){
+ var timer=null,rate=0;
+ function spawn(){
+  var c=el('circle',{cx:o.x0+Math.random()*(o.x1-o.x0),cy:o.yb,r:(o.r?o.r[0]+Math.random()*(o.r[1]-o.r[0]):2+Math.random()*2.5),fill:'none',stroke:o.color||'rgba(255,255,255,.95)','stroke-width':1.4},g);
+  var d=(1.2+Math.random()*1.2)*1000;
+  try{var a=c.animate([{transform:'translateY(0px)',opacity:.95},{transform:'translateY('+(o.yt-o.yb)+'px)',opacity:0}],{duration:d,easing:'ease-out'});a.onfinish=function(){c.remove();};}catch(e){c.remove();}
+ }
+ function loop(){if(rate<=0){timer=null;return;}spawn();timer=setTimeout(loop,1000/rate*(0.6+Math.random()*0.8));}
+ return {set:function(r){rate=r;if(r>0&&!timer)loop();},stop:function(){rate=0;if(timer){clearTimeout(timer);timer=null;}},clear:function(){g.innerHTML='';}};
+}
+var uid=0;
+function tube(parent,cx,top,h,w,liquidColor){
+ var r=w/2,id='tb'+(uid++);
+ var d='M'+(cx-r)+' '+top+' V'+(top+h-r)+' a'+r+' '+r+' 0 0 0 '+w+' 0 V'+top;
+ var defs=el('defs',{},parent),cp=el('clipPath',{id:id},defs);el('path',{d:d+' Z'},cp);
+ var inner=el('g',{'clip-path':'url(#'+id+')'},parent);
+ var liquid=el('rect',{x:cx-r,width:w,y:top+h,height:0,fill:liquidColor||'var(--liquid)',opacity:.9},inner);
+ var layer=el('g',{},inner);
+ el('path',{d:d,class:'glass'},parent);
+ return {liquid:liquid,layer:layer,cx:cx,top:top,h:h,w:w,level:function(f){var hh=h*f;liquid.setAttribute('y',top+h-hh);liquid.setAttribute('height',hh);}};
+}
+
+/* ---------- hook ---------- */
+(function(){
+ var svg=$('#hookSvg');
+ var t1=tube(svg,80,50,150,64,'var(--liquid)'),t2=tube(svg,240,50,150,64,'var(--liquid)');
+ el('path',{d:'M58 188 l12 -16 l20 4 l8 14 l-6 8 h-30z',fill:'#ece9e1',stroke:'#b9b4a6','stroke-width':1.5},t1.layer);
+ el('path',{d:'M222 190 l10 -14 l24 2 l6 12 l-8 8 h-26z',fill:'#aeb5c0',stroke:'#7e8794','stroke-width':1.5},t2.layer);
+ var l1=el('text',{x:80,y:222,'text-anchor':'middle',class:'lbl'},svg);l1.textContent='رخام';
+ var l2=el('text',{x:240,y:222,'text-anchor':'middle',class:'lbl'},svg);l2.textContent='خارصين';
+ var bg=el('g',{},svg);
+ var b1=Bubbler(bg,{x0:62,x1:98,yb:176,yt:100}),b2=Bubbler(bg,{x0:222,x1:258,yb:176,yt:100});
+ var went=false;
+ $('#hookGo').addEventListener('click',function(){
+  if(went)return;went=true;this.disabled=true;
+  animate(900,function(t){t1.level(.6*t);t2.level(.6*t);},function(){b1.set(7);b2.set(7);$('#hookQ').hidden=false;});
+ });
+ $$('#hookPred button').forEach(function(b){b.addEventListener('click',function(){
+  $$('#hookPred button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+  var m=$('#hookMsg');m.hidden=false;m.innerHTML='سجّلنا توقعك. سنعود إليه في الملخص بعد أن تتعلم كيف تُصنَّف التفاعلات.';
+  window.__hookPred=b.dataset.v;revealHook();
+ });});
+})();
+function revealHook(){
+ var v=window.__hookPred;if(!v)return;
+ var t={same:'نعم، نوع واحد',diff:'لا، نوعان مختلفان',unsure:'لست متأكدًا'}[v];
+ var ok=v==='diff';
+ $('#hookRevealBody').innerHTML='<p>توقعك: <b>'+t+'</b>. '+(ok?'توقعك في محله.':(v==='same'?'الفوران متشابه شكليًا، لكن النوع يُعرف من إعادة ترتيب الذرات لا من الشكل.':'لا بأس؛ الآن لديك ما يكفي للحكم.'))+'</p>'+
+ '<p style="margin:0">الخارصين مع الحمض: <b>إحلال بسيط</b>؛ الخارصين يحل محل الهيدروجين فيتصاعد غاز <span class="eq">H<sub>2</sub></span>.</p>'+
+ '<div class="eqbox"><span class="eq">Zn + 2HCl → ZnCl<sub>2</sub> + H<sub>2</sub>↑</span></div>'+
+ '<p style="margin:0">الرخام (كربونات الكالسيوم) مع الحمض: <b>إحلال مزدوج</b> تتبادل فيه الأيونات مواضعها، كما في كربونات الصوديوم، فيتصاعد غاز <span class="eq">CO<sub>2</sub></span>.</p>'+
+ '<div class="eqbox"><span class="eq">CaCO<sub>3</sub> + 2HCl → CaCl<sub>2</sub> + H<sub>2</sub>O + CO<sub>2</sub>↑</span></div>'+
+ '<p class="note" style="margin:0"><b>الخلاصة:</b> الغاز المتصاعد ليس واحدًا، والتفاعلان من نوعين مختلفين، وليس كل تفاعل لحمض الهيدروكلوريك المخفف يُنتج غازًا هو الهيدروجين.</p>';
+}
+
+/* ---------- 2. atoms stage ---------- */
+var COL={A:'#F29A3A',B:'#2F9BE6',C:'#7DBB2E',D:'#DD4A93'};
+function Stage(svg,spec){
+ svg.innerHTML='';
+ var R=24,caps=el('g',{},svg),atoms=el('g',{},svg),txt=el('g',{},svg);
+ var nodes=spec.atoms.map(function(a){
+  var g=el('g',{},atoms);el('circle',{r:R,fill:a.c,stroke:'rgba(0,0,0,.25)','stroke-width':1.5},g);
+  var t=el('text',{'text-anchor':'middle','dominant-baseline':'central','font-size':a.l.length>3?12:(a.l.length>1?15:19),'font-weight':700,fill:'#fff'},g);t.textContent=a.l;
+  return {a:a,g:g};
+ });
+ var tl=el('text',{x:60,y:210,class:'lbl'},txt);tl.textContent='متفاعلات';
+ var tr=el('text',{x:540,y:210,'text-anchor':'end',class:'lbl'},txt);tr.textContent='نواتج';
+ var te=null;
+ if(spec.energy){te=el('text',{x:300,y:24,'text-anchor':'middle',class:'lbl'},txt);te.textContent='طاقة (حرارة أو ضوء) ←';}
+ function draw(t){
+  var p=nodes.map(function(n){var a=n.a;return [lerp(a.s[0],a.e[0],t),lerp(a.s[1],a.e[1],t)];});
+  nodes.forEach(function(n,i){n.g.setAttribute('transform','translate('+p[i][0]+' '+p[i][1]+')');});
+  caps.innerHTML='';
+  for(var i=0;i<p.length;i++)for(var j=i+1;j<p.length;j++){
+   var dx=p[i][0]-p[j][0],dy=p[i][1]-p[j][1];
+   if(Math.sqrt(dx*dx+dy*dy)<=49)el('line',{x1:p[i][0],y1:p[i][1],x2:p[j][0],y2:p[j][1],stroke:'var(--cap)','stroke-width':2*R+12,'stroke-linecap':'round'},caps);
+  }
+  tl.setAttribute('opacity',t<.5?1:.35);tr.setAttribute('opacity',t>=.5?1:.35);
+  if(te)te.setAttribute('opacity',1-Math.abs(t-.5)*2<0?0:Math.max(0,1-t*1.4));
+ }
+ draw(0);
+ return {draw:draw};
+}
+var TYPES={
+ comb:{name:'الاتحاد المباشر',gen:'A + B → AB',def:'تتحد فيه مادتان أو أكثر لتكوين مركب جديد.',eg:'2Mg + O<sub>2</sub> → 2MgO',
+  atoms:[{l:'A',c:COL.A,s:[150,110],e:[276,110]},{l:'B',c:COL.B,s:[450,110],e:[324,110]}]},
+ decomp:{name:'الانحلال',gen:'AB → A + B',def:'تتفكك فيه بعض المركبات باستخدام نوع من الطاقة كالحرارة أو الضوء إلى مكونات أبسط.',eg:'CaCO<sub>3</sub> → CaO + CO<sub>2</sub>',energy:true,
+  atoms:[{l:'A',c:COL.A,s:[276,110],e:[150,110]},{l:'B',c:COL.B,s:[324,110],e:[450,110]}]},
+ single:{name:'الإحلال البسيط',gen:'A + BC → AC + B',def:'يحل فيه عنصر محل عنصر آخر في أحد مركباته.',eg:'Zn + CuSO<sub>4</sub> → ZnSO<sub>4</sub> + Cu',
+  atoms:[{l:'A',c:COL.A,s:[176,50],e:[376,50]},{l:'B',c:COL.B,s:[376,50],e:[376,150]},{l:'C',c:COL.C,s:[424,50],e:[424,50]}]},
+ double:{name:'الإحلال المزدوج',gen:'AB + CD → AD + CB',def:'يحدث بين مركبين أيونيين، غالبًا في محلول مائي، وتتبادل فيه الأيونات مواضعها فيتكوّن مركبان جديدان.',eg:'NaOH + HCl → NaCl + H<sub>2</sub>O',
+  atoms:[{l:'A',c:COL.A,s:[174,50],e:[174,50]},{l:'B',c:COL.B,s:[222,50],e:[426,122]},{l:'C',c:COL.C,s:[426,170],e:[426,170]},{l:'D',c:COL.D,s:[378,170],e:[174,98]}]}
+};
+(function(){
+ var svg=$('#typeSvg'),range=$('#typeRange'),tabs=$('#typeTabs'),info=$('#typeInfo');
+ var key='comb',st=null,anim=null,seen={};
+ Object.keys(TYPES).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=TYPES[k].name;b.dataset.k=k;b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){load(k);});tabs.appendChild(b);});
+ function seenUpdate(){var n=Object.keys(seen).length;$('#typeSeen').innerHTML=n>=4?'<b>أحسنت.</b> شاهدت الأنواع الأربعة.':'<b>شاهدت '+n+' من 4 أنواع.</b> شغّل كل نوع حتى النهاية.';if(n>=4)markDone('types');}
+ function load(k){
+  key=k;if(anim)anim.cancel();st=Stage(svg,TYPES[k]);range.value=0;st.draw(0);
+  $$('button',tabs).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false');});
+  var T=TYPES[k];info.innerHTML='<h3>'+T.name+'</h3><p style="margin:.4rem 0">'+T.def+'</p><div class="eqbox"><span class="eq">'+T.gen+'</span></div><p style="margin:0;font-size:.95rem;color:var(--muted)">مثال: '+E(T.eg)+'</p>';
+ }
+ range.addEventListener('input',function(){if(anim)anim.cancel();var t=range.value/100;st.draw(t);if(t>=.99){seen[key]=1;seenUpdate();}});
+ $('#typePlay').addEventListener('click',function(){if(anim)anim.cancel();range.value=0;anim=animate(2600,function(t){range.value=t*100;st.draw(t);},function(){seen[key]=1;seenUpdate();});});
+ $('#typeReset').addEventListener('click',function(){if(anim)anim.cancel();range.value=0;st.draw(0);});
+ load('comb');
+})();
+
+/* ---------- 3. combustion ---------- */
+(function(){
+ var svg=$('#oxSvg'),sel=null,busy=false,tested={},anim=null;
+ var glow=$('#glow'),sparks=$('#sparks'),powder=$('#powder');
+ var items={Mg:$('#mMg'),Fe:$('#mFe'),Cu:$('#mCu')};
+ var DATA={
+  Mg:{obs:'يشتعل المغنسيوم بسرعة ويحترق بلهب أبيض ساطع، وتنتج مادة بيضاء من أكسيد المغنسيوم (MgO).',eq:'2Mg<sub>(s)</sub> + O<sub>2(g)</sub> <span class="arrow"><i>Δ</i>→</span> 2MgO<sub>(s)</sub>',rank:'نشاطه أعلى'},
+  Fe:{obs:'يحترق الصوف الفولاذي عند وضعه في لهب بنزن مكونًا شررًا واضحًا، وينتج أكسيد الحديد المغناطيسي بصفة أساسية.',eq:'3Fe<sub>(s)</sub> + 2O<sub>2(g)</sub> <span class="arrow"><i>Δ</i>→</span> Fe<sub>3</sub>O<sub>4(s)</sub>',rank:'نشاطه متوسط'},
+  Cu:{obs:'لا يحترق النحاس بلهب مرئي، بل تتكون على سطحه طبقة سوداء من أكسيد النحاس (CuO).',eq:'2Cu<sub>(s)</sub> + O<sub>2(g)</sub> <span class="arrow"><i>Δ</i>→</span> 2CuO<sub>(s)</sub>',rank:'نشاطه أقل'}
+ };
+ function fmt(s){s=Math.round(s);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+ function reset(){
+  if(anim)anim.cancel();busy=false;
+  glow.setAttribute('opacity',0);powder.setAttribute('opacity',0);sparks.innerHTML='';
+  items.Mg.setAttribute('stroke','#dfe3ea');items.Mg.setAttribute('opacity',1);items.Fe.style.color='#8a8f99';items.Fe.setAttribute('opacity',1);items.Cu.setAttribute('stroke','#c8733a');
+  $('#oxTime').textContent='0:00';$('#oxBar').style.width='0';$('#oxRes').innerHTML='';$('#oxSafe').hidden=true;
+  $('#oxGo').disabled=!sel;$$('#oxBtns button').forEach(function(b){b.disabled=false;});
+  for(var k in items){if(k!==sel)items[k].setAttribute('hidden','');else items[k].removeAttribute('hidden');}
+ }
+ function spark(){
+  var c=el('circle',{cx:240+(Math.random()*30-15),cy:136+(Math.random()*16-8),r:1.8+Math.random()*1.6,fill:'#ffb347'},sparks);
+  var ang=Math.random()*Math.PI*2,dx=Math.cos(ang)*(30+Math.random()*50),dy=-Math.abs(Math.sin(ang))*(30+Math.random()*60);
+  try{var a=c.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px)',opacity:0}],{duration:650,easing:'ease-out'});a.onfinish=function(){c.remove();};}catch(e){c.remove();}
+ }
+ $$('#oxBtns button').forEach(function(b){b.addEventListener('click',function(){if(busy)return;sel=b.dataset.m;$$('#oxBtns button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});reset();});});
+ $('#oxReset').addEventListener('click',reset);
+ $('#oxGo').addEventListener('click',function(){
+  if(!sel||busy)return;busy=true;this.disabled=true;$$('#oxBtns button').forEach(function(b){b.disabled=true;});
+  var m=sel,last=0;
+  if(m==='Mg')$('#oxSafe').hidden=false;
+  anim=animate(3400,function(t){
+   $('#oxTime').textContent=fmt(t*120);$('#oxBar').style.width=(t*100)+'%';
+   if(m==='Mg'){var g=t<.25?0:Math.min(1,(t-.25)/.1);glow.setAttribute('opacity',(g*(.85+.15*Math.random())).toFixed(2));items.Mg.setAttribute('opacity',t<.6?1:Math.max(0,1-(t-.6)/.35));}
+   if(m==='Fe'){items.Fe.style.color=mix('#8a8f99','#2f3138',Math.min(1,t*1.2));if(t>.25&&t<.92&&t-last>.03){last=t;spark();spark();}}
+   if(m==='Cu'){items.Cu.setAttribute('stroke',mix('#c8733a','#1f1a18',Math.min(1,t*1.1)));}
+  },function(){
+   glow.setAttribute('opacity',0);
+   powder.setAttribute('fill',m==='Mg'?'#f4f4f4':(m==='Fe'?'#34363c':'#1f1a18'));
+   if(m!=='Cu'||true)powder.setAttribute('opacity',m==='Cu'?0:1);
+   tested[m]=1;busy=false;$$('#oxBtns button').forEach(function(b){b.disabled=false;});$('#oxGo').disabled=false;
+   var D=DATA[m];$('#oxRes').innerHTML='<p style="margin:0 0 .4rem"><b>ماذا تلاحظ؟</b> '+D.obs+'</p><div class="eqbox"><span class="eq">'+D.eq+'</span></div>';
+   if(Object.keys(tested).length>=3){
+    var c=$('#oxConcl');c.hidden=false;
+    c.innerHTML='<b>ماذا تستنتج؟</b> معظم الفلزات تتحد مع الأكسجين عند تسخينها في الهواء الجوي، لكنها تختلف فيما بينها في نشاطها الكيميائي: <b>المغنسيوم أكثر نشاطًا من الحديد، والحديد أكثر نشاطًا من النحاس.</b>';
+    markDone('ox');
+   }
+  });
+ });
+ reset();
+})();
+
+/* ---------- 4. decomposition ---------- */
+(function(){
+ var svg=$('#decSvg');
+ var tb=tube(svg,210,40,170,70,'none');
+ var bench=el('rect',{x:0,y:268,width:420,height:32,class:'bench'},svg);
+ el('rect',{x:182,y:236,width:56,height:18,rx:5,class:'mt'},svg);el('rect',{x:203,y:216,width:14,height:22,class:'mt'},svg);
+ el('path',{class:'flick',d:'M210 216 C198 202 200 188 210 170 C220 188 222 202 210 216Z',fill:'#6fb6ff',opacity:.95},svg);
+ var content=el('rect',{x:175,y:140,width:70,height:40,fill:'#c8321f'},tb.layer);
+ var drops=el('g',{},tb.layer);
+ var gasG=el('g',{},svg);
+ var gasLbl=el('text',{x:300,y:70,class:'lbl',opacity:0},svg);gasLbl.textContent='';
+ var arrow=el('path',{d:'M300 112 V80 M292 90 L300 78 L308 90',stroke:'var(--ink)','stroke-width':3,fill:'none','stroke-linecap':'round',opacity:0},svg);
+ var bub=Bubbler(gasG,{x0:190,x1:230,yb:150,yt:46,color:'rgba(255,255,255,.95)'});
+ var cur='HgO',anim=null,busy=false,droplets=[];
+ var D={
+  HgO:{c0:'#c8321f',c1:'#7a1f14',gas:'O₂ ↑',res:'<b>المتفاعل:</b> أكسيد الزئبق الأحمر (مسحوق أحمر). <b>النواتج:</b> زئبق <b>فضي اللون سائل</b> <span class="eq">Hg<sub>(l)</sub></span> يتكاثف قطرات على جدار الأنبوبة، وغاز الأكسجين <span class="eq">O<sub>2(g)</sub></span> يتصاعد.',eq:'2HgO<sub>(s)</sub> <span class="arrow"><i>Δ</i>→</span> 2Hg<sub>(l)</sub> + O<sub>2(g)</sub>↑'},
+  CaCO3:{c0:'#f1efe9',c1:'#f6f4ee',gas:'CO₂ ↑',res:'<b>المتفاعل:</b> كربونات الكالسيوم (مسحوق أبيض). <b>النواتج:</b> أكسيد الكالسيوم الصلب <span class="eq">CaO<sub>(s)</sub></span> وغاز ثاني أكسيد الكربون <span class="eq">CO<sub>2(g)</sub></span> يتصاعد.',eq:'CaCO<sub>3(s)</sub> <span class="arrow"><i>Δ</i>→</span> CaO<sub>(s)</sub> + CO<sub>2(g)</sub>↑'}
+ };
+ function reset(){if(anim)anim.cancel();bub.stop();bub.clear();busy=false;drops.innerHTML='';gasLbl.setAttribute('opacity',0);arrow.setAttribute('opacity',0);content.setAttribute('fill',D[cur].c0);content.setAttribute('y',140);content.setAttribute('height',40);$('#decRes').innerHTML='';$('#decGo').disabled=false;}
+ $$('#decBtns button').forEach(function(b){b.addEventListener('click',function(){if(busy)return;cur=b.dataset.c;$$('#decBtns button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});reset();});});
+ $('#decGo').addEventListener('click',function(){
+  if(busy)return;busy=true;this.disabled=true;var c=cur;
+  gasLbl.textContent=D[c].gas;gasLbl.setAttribute('x',318);gasLbl.setAttribute('y',70);
+  bub.set(8);
+  animate(3400,function(t){
+   content.setAttribute('fill',mix(D[c].c0,D[c].c1,t));
+   var h=c==='HgO'?lerp(40,16,t):lerp(40,30,t);content.setAttribute('height',h);content.setAttribute('y',180-h);
+   gasLbl.setAttribute('opacity',Math.min(1,t*3));arrow.setAttribute('opacity',Math.min(1,t*3));
+   if(c==='HgO'&&droplets.length<Math.floor(t*10)){var d=el('circle',{cx:182+Math.random()*10+(Math.random()<.5?0:46),cy:66+Math.random()*40,r:2.5+Math.random()*1.5,fill:'#cfd5db',stroke:'#8b94a0','stroke-width':.8},drops);droplets.push(d);}
+  },function(){
+   droplets=[];bub.set(2);setTimeout(function(){bub.stop();},900);
+   $('#decRes').innerHTML='<p style="margin:0 0 .4rem">'+D[c].res+'</p><div class="eqbox"><span class="eq">'+D[c].eq+'</span></div><p style="margin:0">طاقة حرارية مُدخلة ← مركب واحد ← مادتان (أو أكثر) أبسط: هذا هو <b>الانحلال</b>.</p>'+(c==='HgO'?'<p class="note" style="margin:.6rem 0 0"><b>تنبيه:</b> أبخرة الزئبق سامة؛ تُعرض هذه التجربة افتراضيًا فقط.</p>':'');
+   busy=false;$('#decGo').disabled=false;
+  });
+ });
+ reset();
+})();
+
+/* ---------- generic mcq / order ---------- */
+function mcq(host,q,onFirst){
+ host.className=(host.className?host.className+' ':'')+'mcq';
+ host.innerHTML='<div class="qt">'+q.t+'</div><div class="opts"></div><div class="fb" role="status" aria-live="polite"></div>';
+ var opts=$('.opts',host),fb=$('.fb',host),tries=0,solved=false;
+ q.o.forEach(function(txt,i){
+  var b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML=txt;
+  b.addEventListener('click',function(){
+   if(solved)return;tries++;
+   if(i===q.a){solved=true;b.classList.add('right');fb.className='fb good';fb.innerHTML='<b>صحيح.</b> '+q.why;$$('.opt',opts).forEach(function(x){x.disabled=true;});if(onFirst)onFirst(tries===1);}
+   else{b.classList.add('wrong');b.disabled=true;fb.className='fb bad';fb.innerHTML='<b>ليست هذه.</b> '+((q.hints&&q.hints[i])||q.hint||'راجع التجربة أعلاه وحاول مرة أخرى.');}
+  });
+  opts.appendChild(b);
+ });
+}
+mcq($('#qDecomp1'),{t:'يحدث تفاعل كيميائي عند تسخين كل من: شريط من المغنسيوم في الهواء، وأكسيد الزئبق الأحمر. ما نوع كل تفاعل؟',o:['المغنسيوم: اتحاد مباشر · أكسيد الزئبق: انحلال','المغنسيوم: انحلال · أكسيد الزئبق: اتحاد مباشر','كلاهما انحلال','كلاهما اتحاد مباشر'],a:0,why:'المغنسيوم يتحد مع الأكسجين فتتكوّن مادة واحدة جديدة (اتحاد مباشر)، أما أكسيد الزئبق فيتفكك بالحرارة إلى زئبق وأكسجين (انحلال).',hint:'اسأل نفسك: هل تتحد مادتان لتكوين مركب، أم يتفكك مركب إلى مكونات أبسط؟'});
+mcq($('#qDecomp2'),{t:'ما نواتج تسخين أكسيد الزئبق الأحمر، مع ذكر الحالة الفيزيائية واللون؟',o:['زئبق فضي اللون (سائل) + غاز الأكسجين','زئبق فضي اللون (غاز) + أكسجين (سائل)','زئبق أحمر (صلب) + غاز الهيدروجين','أكسيد الكالسيوم (صلب) + ثاني أكسيد الكربون'],a:0,why:'تنص المعادلة على <span class="eq">Hg<sub>(l)</sub></span> أي أن الزئبق سائل فضي اللون، و<span class="eq">O<sub>2(g)</sub></span> غاز.',hint:'ارجع إلى معادلة الانحلال في التجربة وانظر إلى الرموز بين الأقواس.'});
+
+/* ---------- 5. single replacement ---------- */
+$$('#sgTabs button').forEach(function(b){b.addEventListener('click',function(){
+ $$('#sgTabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+ $('#sgAcid').hidden=b.dataset.t!=='acid';$('#sgWater').hidden=b.dataset.t!=='water';$('#sgSalt').hidden=b.dataset.t!=='salt';
+});});
+var SERIES=[
+ {s:'K',n:'البوتاسيوم',g:'hi',danger:1},{s:'Na',n:'الصوديوم',g:'hi',danger:1},{s:'Li',n:'الليثيوم',g:'hi',danger:1},{s:'Ba',n:'الباريوم',g:'hi',danger:1},{s:'Ca',n:'الكالسيوم',g:'hi',danger:1},
+ {s:'Mg',n:'المغنسيوم',g:'mid',rate:14,col:'#d3d8df',bub:'كثيفة جدًا',spd:'سريع جدًا',eq:'Mg<sub>(s)</sub> + 2HCl<sub>(aq)</sub> → MgCl<sub>2(aq)</sub> + H<sub>2(g)</sub>↑'},
+ {s:'Al',n:'الألومنيوم',g:'mid',rate:10,delay:3200,col:'#c2c8d0',bub:'تبدأ متأخرة ثم تكثر',spd:'بطيء في البداية ثم سريع',eq:'2Al<sub>(s)</sub> + 6HCl<sub>(aq)</sub> → 2AlCl<sub>3(aq)</sub> + 3H<sub>2(g)</sub>↑'},
+ {s:'Zn',n:'الخارصين',g:'mid',rate:7,col:'#9aa3af',bub:'متوسطة',spd:'متوسط',eq:'Zn<sub>(s)</sub> + 2HCl<sub>(aq)</sub> → ZnCl<sub>2(aq)</sub> + H<sub>2(g)</sub>↑'},
+ {s:'Fe',n:'الحديد',g:'mid',rate:3.5,col:'#6f7480',bub:'قليلة',spd:'بطيء',eq:'Fe<sub>(s)</sub> + 2HCl<sub>(aq)</sub> → FeCl<sub>2(aq)</sub> + H<sub>2(g)</sub>↑'},
+ {s:'Sn',n:'القصدير',g:'mid',rate:1.2,col:'#b7bcc4',bub:'قليلة جدًا',spd:'بطيء جدًا'},
+ {s:'Pb',n:'الرصاص',g:'mid',rate:.8,col:'#5f636b',bub:'قليلة جدًا',spd:'بطيء جدًا'},
+ {s:'H',n:'الهيدروجين',g:'ref',ref:1},
+ {s:'Cu',n:'النحاس',g:'lo',rate:0,col:'#c8733a'},{s:'Hg',n:'الزئبق',g:'lo',rate:0,col:'#c0c6cd'},{s:'Ag',n:'الفضة',g:'lo',rate:0,col:'#dfe2e7'},
+ {s:'Pt',n:'البلاتين',g:'no',rate:0,col:'#cfd3d8'},{s:'Au',n:'الذهب',g:'no',rate:0,col:'#e6b73c'}
+];
+var GRP={hi:'الأكثر نشاطًا',mid:'متوسطة النشاط',ref:'مرجع للمقارنة',lo:'الأقل نشاطًا',no:'عناصر غير نشطة'};
+(function(){
+ var svg=$('#acSvg'),list=$('#seriesList');
+ var tb=tube(svg,160,40,210,80,'var(--liquid)');
+ el('rect',{x:0,y:268,width:320,height:32,class:'bench'},svg);
+ var lump=el('path',{d:'M138 232 q8 -22 22 -20 q18 -4 24 18 q-2 14 -22 14 h-18z',fill:'#9aa3af',stroke:'rgba(0,0,0,.3)','stroke-width':1.2,opacity:0},tb.layer);
+ var surf=40+210-210*.6;
+ var lblH=el('text',{x:160,y:150,'text-anchor':'middle',class:'lbl s'},svg);lblH.textContent='';
+ var bg=el('g',{},tb.layer);
+ var bub=Bubbler(bg,{x0:140,x1:180,yb:214,yt:surf+4});
+ var matchG=el('g',{opacity:0},svg);
+ el('rect',{x:-3,y:-4,width:6,height:56,rx:3,fill:'#c89a5c'},matchG);
+ var fl=el('path',{class:'flick',d:'M0 -4 C-8 -14 -6 -24 0 -34 C6 -24 8 -14 0 -4Z',fill:'#ffb020'},matchG);
+ var pop=el('text',{x:160,y:24,'text-anchor':'middle',class:'lbl',opacity:0},svg);pop.textContent='فرقعة!';
+ var cur=null,timer=null,predicted=null,tested={},reacted=false,correctPred=0,rows=[];
+ tb.level(.6);
+ SERIES.forEach(function(m,idx){
+  if(idx===0||SERIES[idx-1].g!==m.g){var gh=document.createElement('div');gh.className='grp';gh.textContent=GRP[m.g];list.appendChild(gh);var ch=document.createElement('div');ch.className='chips';ch.id='grp-'+m.g;list.appendChild(ch);}
+  var b=document.createElement('button');b.type='button';b.className='m '+m.g;b.dataset.s=m.s;b.setAttribute('aria-pressed','false');
+  b.innerHTML='<span>'+m.s+'</span><small>'+m.n+'</small>';b.setAttribute('aria-label',m.n+' '+m.s);
+  if(m.ref){b.disabled=true;b.style.opacity=.9;}
+  b.addEventListener('click',function(){choose(m,b);});
+  $('#grp-'+m.g).appendChild(b);
+ });
+ function clearRun(){bub.stop();bub.clear();if(timer){clearTimeout(timer);timer=null;}matchG.setAttribute('opacity',0);pop.setAttribute('opacity',0);$('#acMatch').hidden=true;reacted=false;}
+ function choose(m,b){
+  clearRun();cur=m;predicted=null;
+  $$('#seriesList .m').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+  if(m.danger){
+   lump.setAttribute('opacity',0);$('#acPredCard').hidden=true;
+   $('#acRes').innerHTML='<b>'+m.n+' ('+m.s+')</b> من الفلزات شديدة النشاط في مقدمة المتسلسلة، وهي تتفاعل مع الماء أولًا بعنف. لا تُجرَّب في المختبر المدرسي مع الأحماض؛ تكفي معرفة موقعها: <b>تسبق الهيدروجين</b>، فتحل محله.';
+   return;
+  }
+  lump.setAttribute('fill',m.col);lump.setAttribute('opacity',1);
+  $('#acName').textContent=m.n+' ('+m.s+')';$('#acPredCard').hidden=false;$('#acRes').innerHTML='';
+ }
+ $$('#acPred button').forEach(function(pb){pb.addEventListener('click',function(){
+  if(!cur||cur.danger)return;predicted=pb.dataset.v;run();
+ });});
+ function run(){
+  var m=cur,will=m.rate>0;$('#acPredCard').hidden=true;
+  var pidx=SERIES.findIndex(function(x){return x.s==='H';}),midx=SERIES.indexOf(m);
+  var correct=(predicted==='yes')===will;
+  if(correct)correctPred++;
+  var why=will?('موقع '+m.s+' <b>قبل</b> الهيدروجين في المتسلسلة، فيحل محله ويتصاعد غاز الهيدروجين.'):('موقع '+m.s+' <b>بعد</b> الهيدروجين في المتسلسلة، فلا يستطيع أن يحل محل هيدروجين الحمض.');
+  var go=function(){if(will)bub.set(m.rate);};
+  if(m.delay){timer=setTimeout(go,m.delay);}else go();
+  var extra=m.delay?'<p style="margin:.4rem 0 0;font-size:.92rem"><b>معلومة إثرائية:</b> لا يتفاعل الألومنيوم فورًا لوجود طبقة من أكسيد الألومنيوم <span class="eq">Al<sub>2</sub>O<sub>3</sub></span> تغطي سطحه وتعمل كعازل يمنع وصول الحمض للمعدن. تحتاج الطبقة بعض الوقت حتى تتآكل، فيبدأ بعدها ظهور فوري لفقاعات الهيدروجين.</p>':'';
+  $('#acRes').innerHTML='<p style="margin:0 0 .4rem"><b>'+(correct?'توقعك صحيح.':'توقعك مختلف عن النتيجة.')+'</b> '+(will?'يتفاعل: '+m.bub+'.':'لا فقاعات: لا يتفاعل.')+'</p><p style="margin:0">'+why+'</p>'+(m.eq?'<div class="eqbox"><span class="eq">'+m.eq+'</span></div>':'')+extra;
+  if(will){setTimeout(function(){if(cur===m){reacted=true;$('#acMatch').hidden=false;}},(m.delay||0)+1200);}
+  if(!tested[m.s]){tested[m.s]=1;var tr=document.createElement('tr');tr.innerHTML='<td><b>'+m.n+'</b> ('+m.s+')</td><td>'+(will?m.bub:'لا توجد')+'</td><td>'+(will?m.spd:'لا يتفاعل')+'</td>';var tbd=$('#acTable');if(Object.keys(tested).length===1)tbd.innerHTML='';tbd.appendChild(tr);
+   var chip=$('#seriesList .m[data-s="'+m.s+'"]');var mk=document.createElement('span');mk.className='st';mk.textContent=will?'✓':'✕';chip.appendChild(mk);
+   if(Object.keys(tested).length>=4){$('#acRule').hidden=false;markDone('acid');}
+   if(correctPred>=2||Object.keys(tested).length>=5)markDone('predict');
+  }
+ }
+ $('#acNew').addEventListener('click',function(){clearRun();cur=null;lump.setAttribute('opacity',0);$('#acPredCard').hidden=true;$('#acRes').innerHTML='';$$('#seriesList .m').forEach(function(x){x.setAttribute('aria-pressed','false');});});
+ $('#acMatch').addEventListener('click',function(){
+  var btn=this;btn.disabled=true;matchG.setAttribute('opacity',1);
+  animate(900,function(t){matchG.setAttribute('transform','translate('+lerp(290,160,t)+' '+lerp(70,20,t)+') rotate('+lerp(30,0,t)+')');},function(){
+   pop.setAttribute('opacity',1);pop.classList.remove('pop');void pop.getBoundingClientRect();pop.classList.add('pop');
+   fl.setAttribute('transform','scale(1.5)');
+   var r=$('#acRes');r.innerHTML+='<p class="note" style="margin:.6rem 0 0"><b>اختبار الهيدروجين:</b> يشتعل الغاز بفرقعة عند تقريب شظية مشتعلة، وهذا يؤكد أن الغاز المتصاعد هو الهيدروجين <span class="eq">H<sub>2</sub></span>.</p>';
+   setTimeout(function(){matchG.setAttribute('opacity',0);btn.disabled=false;},1200);
+  });
+ });
+})();
+mcq($('#qAcid'),{t:'وُضعت قطع صغيرة من: النحاس، الخارصين، الفضة، الحديد كلٌّ على حدة في حمض الهيدروكلوريك المخفف. في أي حالة يتصاعد غاز الهيدروجين؟',o:['الخارصين والحديد فقط، لأنهما يسبقان الهيدروجين في المتسلسلة','النحاس والفضة فقط، لأنهما أقل نشاطًا','الأربعة جميعًا، لأن الحمض يتفاعل مع أي فلز','لا يتصاعد في أي منها'],a:0,why:'الفلزات التي تسبق الهيدروجين في المتسلسلة (الخارصين والحديد) تحل محله؛ أما النحاس والفضة فيلونه في المتسلسلة فلا يتفاعلان.',hint:'حدّد موقع كل فلز بالنسبة إلى الهيدروجين في المتسلسلة.'});
+
+/* water */
+(function(){
+ var svg=$('#wtSvg'),cur='Na-c',busy=false,anim=null;
+ el('rect',{x:0,y:236,width:380,height:24,class:'bench'},svg);
+ var defs=el('defs',{},svg),cp=el('clipPath',{id:'wtclip'},defs);el('path',{d:'M70 40 V206 a16 16 0 0 0 16 16 H294 a16 16 0 0 0 16 -16 V40Z'},cp);
+ var inner=el('g',{'clip-path':'url(#wtclip)'},svg);
+ var water=el('rect',{x:70,y:100,width:240,height:130,fill:'var(--liquid)',opacity:.95},inner);
+ var steam=el('g',{opacity:0},svg);
+ [120,190,260].forEach(function(x){el('path',{d:'M'+x+' 90 q-8 -14 0 -26 q8 -12 0 -26',fill:'none',stroke:'var(--muted)','stroke-width':2,'stroke-linecap':'round',opacity:.6},steam);});
+ var bg=el('g',{},svg);
+ el('path',{d:'M70 40 V206 a16 16 0 0 0 16 16 H294 a16 16 0 0 0 16 -16 V40',class:'glass'},svg);
+ var mg=el('path',{d:'M110 206 q20 -14 40 0 t40 0 t40 0 t40 0',fill:'none',stroke:'#cfd5dc','stroke-width':5,'stroke-linecap':'round',opacity:0},svg);
+ var na=el('g',{opacity:0},svg);var bead=el('circle',{r:9,fill:'#eceff4',stroke:'#aeb4bf','stroke-width':1.5},na);
+ var flame=el('path',{class:'flick',d:'M0 -8 C-8 -16 -6 -26 0 -36 C7 -26 8 -16 0 -8Z',fill:'#ff9a1f',opacity:.95},na);
+ var lbl=el('text',{x:190,y:20,'text-anchor':'middle',class:'lbl s'},svg);lbl.textContent='';
+ var mgB=Bubbler(bg,{x0:120,x1:260,yb:204,yt:104,r:[1.8,3.2],color:'rgba(255,255,255,.95)'});
+ function setup(){
+  if(anim)anim.cancel();mgB.stop();mgB.clear();busy=false;$('#wtGo').disabled=false;$('#wtRes').innerHTML='';
+  var hot=cur==='Mg-h';water.setAttribute('fill',hot?'#f1d2bd':'var(--liquid)');steam.setAttribute('opacity',hot?1:0);
+  na.setAttribute('opacity',0);mg.setAttribute('opacity',cur==='Na-c'?0:1);lbl.textContent=cur==='Na-c'?'قطعة صوديوم بحجم حبة الأرز':(hot?'ماغنسيوم في ماء ساخن':'ماغنسيوم في ماء بارد');
+ }
+ $$('#wtBtns button').forEach(function(b){b.addEventListener('click',function(){if(busy)return;cur=b.dataset.w;$$('#wtBtns button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});setup();});});
+ var seen={};
+ function finish(){busy=false;$('#wtGo').disabled=false;seen[cur]=1;if(seen['Na-c']&&seen['Mg-c']&&seen['Mg-h'])markDone('water');}
+ $('#wtGo').addEventListener('click',function(){
+  if(busy)return;busy=true;this.disabled=true;var c=cur;
+  if(c==='Na-c'){
+   na.setAttribute('opacity',1);var xs=190,cnt=0;
+   anim=animate(6000,function(t){
+    var x=190+88*Math.sin(t*18)*(1-.35*t)+Math.sin(t*61)*4;bead.setAttribute('r',Math.max(1.5,lerp(9,1.5,t)));
+    na.setAttribute('transform','translate('+x+' 94)');flame.setAttribute('opacity',t<.9?.95:Math.max(0,(1-t)*9));
+    cnt++;if(cnt%4===0){var cc=el('circle',{cx:x+Math.random()*8-4,cy:100,r:1.8+Math.random()*1.8,fill:'none',stroke:'rgba(255,255,255,.95)','stroke-width':1.3},bg);try{var a=cc.animate([{transform:'translate(0,0)',opacity:.9},{transform:'translateY(40px)',opacity:0}],{duration:900});a.onfinish=function(){cc.remove();};}catch(e){cc.remove();}}
+   },function(){
+    na.setAttribute('opacity',0);
+    $('#wtRes').innerHTML='<p style="margin:0 0 .4rem"><b>ماذا تلاحظ؟</b> يطفو الصوديوم على سطح الماء لأن كثافته أقل من كثافة الماء، ويتحرك بسرعة لأنه يتفاعل فورًا وبشدة مع الماء، ويتكوّن عادة لهب أصفر برتقالي.</p><p style="margin:0">يحل الصوديوم محل هيدروجين الماء، وينتج محلول هيدروكسيد الصوديوم القلوي <span class="eq">NaOH</span> ويتصاعد غاز الهيدروجين.</p><div class="eqbox"><span class="eq">2Na<sub>(s)</sub> + 2H<sub>2</sub>O<sub>(l)</sub> → 2NaOH<sub>(aq)</sub> + H<sub>2(g)</sub>↑ + heat</span></div>';
+    finish();
+   });
+  }else if(c==='Mg-c'){
+   anim=animate(3000,function(t){},function(){
+    $('#wtRes').innerHTML='<p style="margin:0 0 .4rem"><b>ماذا تلاحظ؟</b> لا يحدث تفاعل ظاهر مع الماء البارد.</p><p style="margin:0">انقل الشريط الآن إلى الماء الساخن لتعرف السبب.</p>';finish();
+   });
+  }else{
+   mgB.set(3);
+   anim=animate(4200,function(t){},function(){
+    mgB.set(0);
+    $('#wtRes').innerHTML='<p style="margin:0 0 .4rem"><b>ماذا تلاحظ؟</b> تظهر فقاعات على سطح الشريط: بدأ التفاعل مع الماء الساخن.</p><p style="margin:0"><b>ماذا تستنتج؟</b> بينما يتفاعل الصوديوم فورًا وبشدة مع الماء البارد، يحتاج المغنسيوم إلى كمية من الطاقة الحرارية ليبدأ تفاعله مع الماء، مما يدل على أن المغنسيوم <b>أقل نشاطًا</b> كيميائيًا من الصوديوم.</p>';finish();
+   });
+  }
+ });
+ setup();
+})();
+mcq($('#qWater'),{t:'لماذا يُقال إن المغنسيوم أقل نشاطًا من الصوديوم؟',o:['لأن الصوديوم يتفاعل فورًا وبشدة مع الماء البارد، بينما يحتاج المغنسيوم إلى ماء ساخن','لأن المغنسيوم لا يتفاعل مع أي مادة','لأن الصوديوم لا يتفاعل مع الماء','لأن المغنسيوم يطفو على الماء'],a:0,why:'سرعة تفاعل الفلز وظروفه تكشف نشاطه: الصوديوم يبدأ التفاعل مع الماء البارد، والمغنسيوم يحتاج طاقة حرارية.',hint:'قارن الظروف التي يبدأ عندها تفاعل كل فلز مع الماء.'});
+
+/* salt */
+(function(){
+ var svg=$('#saSvg'),range=$('#saRange');
+ var ORD=['Mg','Zn','Fe','Cu'];
+ var STR={Mg:{n:'مغنسيوم',c:'#cfd5dc'},Zn:{n:'خارصين',c:'#8e98a6'},Fe:{n:'حديد',c:'#6b6f78'},Cu:{n:'نحاس',c:'#c8733a'}};
+ var SOL={CuSO4:{n:'CuSO<sub>4</sub>',m:'Cu',c:'#3f9be8',name:'كبريتات النحاس الزرقاء'},ZnSO4:{n:'ZnSO<sub>4</sub>',m:'Zn',c:'#dfeaf4',name:'كبريتات الخارصين'}};
+ var DEP={Cu:'#b5532c',Zn:'#8e98a6'};
+ var curS='Zn',curL='CuSO4',seenPairs={};
+ var defs=el('defs',{},svg),cp=el('clipPath',{id:'saclip'},defs);el('path',{d:'M60 40 V224 a14 14 0 0 0 14 14 H286 a14 14 0 0 0 14 -14 V40Z'},cp);
+ el('rect',{x:0,y:240,width:360,height:40,class:'bench'},svg);
+ var inner=el('g',{'clip-path':'url(#saclip)'},svg);
+ var liq=el('rect',{x:60,y:100,width:240,height:140,fill:'#3f9be8',opacity:.85},inner);
+ var pile=el('ellipse',{cx:180,cy:230,rx:48,ry:9,fill:DEP.Cu,opacity:0},inner);
+ el('path',{d:'M60 40 V224 a14 14 0 0 0 14 14 H286 a14 14 0 0 0 14 -14 V40',class:'glass'},svg);
+ var strip=el('rect',{x:168,y:44,width:24,height:170,rx:2,fill:'#8e98a6',stroke:'rgba(0,0,0,.25)'},svg);
+ var dep=el('rect',{x:168,y:100,width:24,height:114,rx:2,fill:DEP.Cu,opacity:0},svg);
+ var t1=el('text',{x:180,y:28,'text-anchor':'middle',class:'lbl'},svg);
+ var t2=el('text',{x:80,y:260,class:'lbl s'},svg);
+ function pairRx(){return ORD.indexOf(curS)<ORD.indexOf(SOL[curL].m)&&curS!==SOL[curL].m;}
+ function draw(){
+  var p=range.value/10,rx=pairRx(),S=SOL[curL];
+  strip.setAttribute('fill',STR[curS].c);
+  var dcol=DEP[S.m];dep.setAttribute('fill',dcol);pile.setAttribute('fill',dcol);
+  var fin=S.m==='Cu'?(curS==='Fe'?'#d8ead9':'#e6eef6'):S.c;
+  liq.setAttribute('fill',rx?mix(S.c,fin,p):S.c);
+  dep.setAttribute('opacity',rx?(.9*p).toFixed(2):0);
+  pile.setAttribute('opacity',rx&&S.m==='Cu'?(.9*p).toFixed(2):0);
+  pile.setAttribute('ry',(9*p+.01).toFixed(2));
+  $('#saTime').textContent=range.value;
+  t1.textContent=STR[curS].n;t2.textContent=S.name;
+ }
+ function eqFor(){
+  var S=SOL[curL],a=curS,m=S.m;
+  var salt={Mg:'MgSO<sub>4</sub>',Zn:'ZnSO<sub>4</sub>',Fe:'FeSO<sub>4</sub>'}[a];
+  return a+'<sub>(s)</sub> + '+S.n+'<sub>(aq)</sub> → '+salt+'<sub>(aq)</sub> + '+m+'<sub>(s)</sub>';
+ }
+ function result(){
+  var S=SOL[curL],rx=pairRx(),out;
+  if(curS===S.m){out='<b>لا تفاعل.</b> الساق والفلز في المحلول هما العنصر نفسه.';}
+  else if(rx){
+   out='<p style="margin:0 0 .4rem"><b>يحدث إحلال.</b> '+STR[curS].n+' ('+curS+') أنشط من '+S.m+' في المتسلسلة، فيحل محله في محلول ملحه.</p>'+(S.m==='Cu'?'<p style="margin:0 0 .4rem">يزول لون المحلول الأزرق تدريجيًا ويترسب النحاس الأحمر.</p>':'')+'<div class="eqbox"><span class="eq">'+eqFor()+'</span></div>';
+  }else{
+   out='<b>لا يحدث تفاعل.</b> '+curS+' <b>أقل نشاطًا</b> من '+S.m+' في المتسلسلة، فلا يستطيع أن يحل محله.';
+  }
+  $('#saRes').innerHTML=out;
+  seenPairs[curS+curL]=1;if(Object.keys(seenPairs).length>=3&&+range.value>=8)markDone('predict');
+ }
+ function btns(host,obj,key,get,setf){
+  Object.keys(obj).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed',get()===k?'true':'false');b.innerHTML=key(k,obj[k]);
+   b.addEventListener('click',function(){setf(k);$$('button',host).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.k===k?'true':'false');});range.value=0;draw();result();});host.appendChild(b);});
+ }
+ btns($('#saStrips'),STR,function(k,v){return v.n+' ('+k+')';},function(){return curS;},function(k){curS=k;});
+ btns($('#saSols'),SOL,function(k,v){return '<span class="eq">'+v.n+'</span>';},function(){return curL;},function(k){curL=k;});
+ range.addEventListener('input',function(){draw();if(+range.value>=8)result();});
+ draw();result();
+})();
+
+/* ---------- 6. double replacement ---------- */
+(function(){
+ var svg=$('#dsSvg'),range=$('#dsRange'),tabs=$('#dsTabs'),info=$('#dsInfo'),st=null,anim=null;
+ var EX={
+  neu:{n:'تعادل: NaOH + HCl',l:['Na⁺','OH⁻','H⁺','Cl⁻'],info:'يتبادل الأيونان: يلتحم <span class="eq">Na<sup>+</sup></span> مع <span class="eq">Cl<sup>−</sup></span> فيتكوّن ملح <span class="eq">NaCl</span>، ويلتحم <span class="eq">H<sup>+</sup></span> مع <span class="eq">OH<sup>−</sup></span> فيتكوّن الماء.',eq:'NaOH + HCl → NaCl + H<sub>2</sub>O'},
+  pre:{n:'ترسيب: AgNO₃ + NaCl',l:['Ag⁺','NO₃⁻','Na⁺','Cl⁻'],info:'يلتحم <span class="eq">Ag<sup>+</sup></span> مع <span class="eq">Cl<sup>−</sup></span> فيتكوّن كلوريد الفضة <span class="eq">AgCl</span> الذي لا يذوب في الماء فيترسب، ويبقى نترات الصوديوم ذائبًا.',eq:'AgNO<sub>3</sub> + NaCl → AgCl↓ + NaNO<sub>3</sub>'}
+ };
+ var cols=[COL.A,COL.B,COL.C,COL.D];
+ function spec(k){var L=EX[k].l;var base=TYPES.double.atoms;return {atoms:base.map(function(a,i){return {l:L[i],c:cols[i],s:a.s,e:a.e};})};}
+ Object.keys(EX).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=EX[k].n;b.dataset.k=k;b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){load(k);});tabs.appendChild(b);});
+ function load(k){if(anim)anim.cancel();st=Stage(svg,spec(k));range.value=0;st.draw(0);$$('button',tabs).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false');});
+  info.innerHTML='<p style="margin:0 0 .4rem">'+EX[k].info+'</p><div class="eqbox"><span class="eq">'+EX[k].eq+'</span></div>';}
+ range.addEventListener('input',function(){if(anim)anim.cancel();st.draw(range.value/100);});
+ $('#dsPlay').addEventListener('click',function(){if(anim)anim.cancel();range.value=0;anim=animate(2800,function(t){range.value=t*100;st.draw(t);});});
+ $('#dsReset').addEventListener('click',function(){if(anim)anim.cancel();range.value=0;st.draw(0);});
+ load('neu');
+})();
+
+/* neutralization */
+(function(){
+ var svg=$('#neSvg'),range=$('#neRange');
+ var STOPS=[[0,'#5B2A86'],[3,'#3A3DA3'],[6,'#3B8BD4'],[9,'#43B98F'],[10,'#5DBB46'],[11,'#B7D335'],[13,'#F2D21B'],[16,'#F28A1E'],[20,'#D6342A']];
+ function colorAt(v){for(var i=1;i<STOPS.length;i++){if(v<=STOPS[i][0]){var a=STOPS[i-1],b=STOPS[i];return mix(a[1],b[1],(v-a[0])/(b[0]-a[0]));}}return STOPS[STOPS.length-1][1];}
+ var defs=el('defs',{},svg);var lg=el('linearGradient',{id:'neG',x1:0,x2:1,y1:0,y2:0},defs);
+ STOPS.forEach(function(s){var o=el('stop',{offset:(s[0]/20),'stop-color':s[1]},lg);});
+ var cp=el('clipPath',{id:'neclip'},defs);el('path',{d:'M110 120 V232 a12 12 0 0 0 12 12 H258 a12 12 0 0 0 12 -12 V120Z'},cp);
+ el('rect',{x:0,y:262,width:380,height:12,class:'bench',opacity:0},svg);
+ var inner=el('g',{'clip-path':'url(#neclip)'},svg);
+ var liq=el('rect',{x:110,y:150,width:160,height:100,fill:'#5B2A86'},inner);
+ el('path',{d:'M110 120 V232 a12 12 0 0 0 12 12 H258 a12 12 0 0 0 12 -12 V120',class:'glass'},svg);
+ el('path',{d:'M165 18 h50 l-8 40 h-34z',fill:'var(--bench)',stroke:'var(--glass-line)','stroke-width':2},svg);
+ var l=el('text',{x:190,y:42,'text-anchor':'middle',class:'lbl',style:'direction:ltr'},svg);l.textContent='HCl';
+ el('path',{d:'M190 58 v14',stroke:'var(--glass-line)','stroke-width':3},svg);
+ var drop=el('circle',{cx:190,cy:80,r:5,fill:'#9dc7f5',opacity:0},svg);
+ var bl=el('text',{x:190,y:112,'text-anchor':'middle',class:'lbl s'},svg);bl.textContent='NaOH + دليل يونيفرسال';
+ el('rect',{x:40,y:272,width:300,height:16,rx:8,fill:'url(#neG)'},svg);
+ var mk=el('path',{d:'M0 0 l-7 -12 h14z',fill:'var(--ink)'},svg);
+ var sl=el('text',{x:40,y:310,class:'lbl s'},svg);sl.textContent='قلوي قوي';
+ var sr=el('text',{x:340,y:310,'text-anchor':'end',class:'lbl s'},svg);sr.textContent='حمض قوي';
+ var sm=el('text',{x:190,y:310,'text-anchor':'middle',class:'lbl s'},svg);sm.textContent='تعادل';
+ var reached=false;
+ function upd(){
+  var v=+range.value,c=colorAt(v);liq.setAttribute('fill',c);
+  var f=100+v*1.6;liq.setAttribute('y',200-(f-100)*0.0-50+ -0);liq.setAttribute('y',150-v*0.6);liq.setAttribute('height',100+v*0.6);
+  mk.setAttribute('transform','translate('+(40+300*v/20)+' 270)');
+  $('#neVal').textContent=v;
+  var s;
+  if(v<4)s='<span class="tag">قلوي قوي</span> لون المحلول بنفسجي.';
+  else if(v<9.5)s='<span class="tag">قلوي</span> يتدرج اللون من الأزرق إلى الأخضر المزرق مع نقصان القلوية.';
+  else if(v<=10.2&&v>=9.5&&v!==10)s='<span class="tag y">قرب التعادل</span> اقترب اللون من الأخضر.';
+  else if(v===10){s='<span class="tag y">نقطة التعادل</span> تحول اللون إلى <b>الأخضر</b>. تفاعل حمض مع قلوي، وهو إحلال مزدوج، أنتج ملح كلوريد الصوديوم (متعادل) وماء: ويسمى «تفاعل التعادل».';if(!reached){reached=true;markDone('neu');}}
+  else if(v<14)s='<span class="tag">حمضي</span> زاد الحمض عن اللازم، فتدرج اللون إلى الأصفر.';
+  else s='<span class="tag">حمضي</span> مع المزيد من الحمض يتحول اللون إلى البرتقالي ثم الأحمر.';
+  $('#neRes').innerHTML=s;
+ }
+ range.addEventListener('input',upd);
+ $('#neAdd').addEventListener('click',function(){
+  var v=Math.min(20,+range.value+1);
+  drop.setAttribute('opacity',1);
+  animate(380,function(t){drop.setAttribute('cy',lerp(80,130,t));},function(){drop.setAttribute('opacity',0);range.value=v;upd();});
+ });
+ $('#neReset').addEventListener('click',function(){range.value=0;upd();});
+ upd();
+})();
+
+/* acid + salt */
+(function(){
+ var svg=$('#caSvg');
+ var defs=el('defs',{},svg),cp=el('clipPath',{id:'caflask'},defs);
+ var flaskD='M130 110 V150 L70 255 Q62 282 90 284 H200 Q228 282 220 255 L160 150 V110';
+ el('path',{d:flaskD+' Z'},cp);
+ el('rect',{x:0,y:286,width:540,height:34,class:'bench'},svg);
+ var inner=el('g',{'clip-path':'url(#caflask)'},svg);
+ var liq=el('rect',{x:60,y:284,width:170,height:0,fill:'var(--liquid)',opacity:.9},inner);
+ var gran=el('g',{},inner);
+ for(var i=0;i<14;i++)el('circle',{cx:90+Math.random()*100,cy:268+Math.random()*14,r:3+Math.random()*2.5,fill:'#f5f5f2',stroke:'#c9c9c0','stroke-width':.6},gran);
+ var fb=el('g',{},inner);
+ el('path',{d:flaskD,class:'glass'},svg);
+ el('rect',{x:122,y:98,width:46,height:14,rx:3,fill:'#444b57'},svg);
+ el('path',{d:'M126 20 H164 L156 60 Q145 90 145 100 Q145 90 134 60Z',fill:'none',class:'glass'},svg);
+ el('path',{d:'M130 28 H160 L153 58 H137Z',fill:'var(--liquid)',opacity:.9},svg);
+ var tl=el('text',{x:145,y:12,'text-anchor':'middle',class:'lbl s'},svg);tl.textContent='HCl مخفف';
+ el('rect',{x:140,y:94,width:10,height:6,fill:'#444b57'},svg);
+ el('path',{d:'M168 104 H400 V250',fill:'none',stroke:'var(--glass-line)','stroke-width':4,'stroke-linecap':'round'},svg);
+ var drop=el('circle',{cx:145,cy:108,r:3.5,fill:'#9dc7f5',opacity:0},svg);
+ var bkD='M350 190 V290 H450 V190';
+ var cp2=el('clipPath',{id:'cabeaker'},defs);el('path',{d:bkD+' Z'},cp2);
+ var in2=el('g',{'clip-path':'url(#cabeaker)'},svg);
+ el('rect',{x:350,y:226,width:100,height:64,fill:'var(--liquid)',opacity:.85},in2);
+ var milk=el('rect',{x:350,y:226,width:100,height:64,fill:'#ffffff',opacity:0},in2);
+ el('path',{d:bkD,class:'glass'},svg);
+ var lw=el('text',{x:400,y:312,'text-anchor':'middle',class:'lbl s'},svg);lw.textContent='ماء الجير الرائق';
+ var fl=el('text',{x:80,y:318,'text-anchor':'middle',class:'lbl s'},svg);fl.textContent='كربونات الصوديوم';
+ var b1g=el('g',{},svg),b2g=el('g',{},svg);
+ var b1=Bubbler(b1g,{x0:100,x1:190,yb:262,yt:160,r:[1.6,3]}),b2=Bubbler(b2g,{x0:392,x1:408,yb:250,yt:228,r:[1.8,3.2],color:'rgba(255,255,255,.95)'});
+ var open=false,lvl=0,mil=0,tid=null,last=0,dropTimer=null;
+ var btn=$('#caTap');
+ function tick(ts){
+  if(!open&&b1.rate===0&&mil>=0){}
+  var dt=Math.min(.1,(ts-last)/1000||0);last=ts;
+  if(open){lvl=Math.min(.34,lvl+dt*.035);mil=Math.min(.85,mil+dt*.16);}
+  var h=lvl*170;liq.setAttribute('y',284-h);liq.setAttribute('height',h);milk.setAttribute('opacity',mil.toFixed(2));
+  if(open||mil<.85)tid=requestAnimationFrame(tick);else tid=null;
+ }
+ function dripLoop(){if(!open)return;drop.setAttribute('opacity',1);drop.setAttribute('cy',108);animate(420,function(t){drop.setAttribute('cy',lerp(104,150,t));},function(){drop.setAttribute('opacity',0);});dropTimer=setTimeout(dripLoop,700);}
+ function setOpen(v){
+  open=v;btn.setAttribute('aria-pressed',v);btn.textContent=v?'أغلق الصنبور':'افتح الصنبور';
+  if(v){b1.set(10);b2.set(7);last=performance.now();if(!tid)tid=requestAnimationFrame(tick);dripLoop();
+   $('#caRes').innerHTML='<b>ماذا تلاحظ؟</b> تتصاعد فقاعات غازية من الدورق، ويتعكّر ماء الجير تدريجيًا عند مرور الغاز فيه.';$('#caSteps').hidden=false;}
+  else{b1.stop();b2.stop();if(dropTimer)clearTimeout(dropTimer);drop.setAttribute('opacity',0);
+   $('#caRes').innerHTML+='<p style="margin:.4rem 0 0"><b>ماذا تستنتج؟</b> تفاعل الحمض (<span class="eq">HCl</span>) مع ملح (<span class="eq">Na<sub>2</sub>CO<sub>3</sub></span>) تتبادل فيه الأيونات مواضعها؛ ينتج ملح جديد وماء وغاز ثاني أكسيد الكربون. عكر ماء الجير دليل على وجود هذا الغاز.</p>';markDone('ca');}
+ }
+ btn.addEventListener('click',function(){setOpen(!open);});
+ $('#caReset').addEventListener('click',function(){open=false;b1.stop();b2.stop();if(dropTimer)clearTimeout(dropTimer);lvl=0;mil=0;liq.setAttribute('height',0);milk.setAttribute('opacity',0);btn.setAttribute('aria-pressed','false');btn.textContent='افتح الصنبور';$('#caRes').innerHTML='';$('#caSteps').hidden=true;});
+})();
+
+/* precipitation */
+(function(){
+ var svg=$('#prSvg');
+ el('rect',{x:0,y:250,width:300,height:30,class:'bench'},svg);
+ var tb=tube(svg,150,70,170,74,'#dcecf8');tb.level(.5);
+ var bottom=el('ellipse',{cx:150,cy:232,rx:30,ry:0,fill:'#f7f7f4',stroke:'#cfcfc8','stroke-width':.8},tb.layer);
+ var cloud=el('rect',{x:113,y:150,width:74,height:100,fill:'#ffffff',opacity:0},tb.layer);
+ el('path',{d:'M140 10 h20 l-4 22 h-12z',fill:'var(--bench)',stroke:'var(--glass-line)','stroke-width':2},svg);
+ var l=el('text',{x:190,y:24,class:'lbl s'},svg);l.textContent='AgNO₃';
+ var drop=el('circle',{cx:150,cy:40,r:4,fill:'#bcd7ee',opacity:0},svg);
+ var lab=el('text',{x:150,y:272,'text-anchor':'middle',class:'lbl s'},svg);lab.textContent='محلول كلوريد الصوديوم';
+ var n=0,lit=false,busy=false;
+ function show(){
+  var p=Math.min(1,n/5);
+  cloud.setAttribute('opacity',(p*.85).toFixed(2));bottom.setAttribute('ry',(p*14).toFixed(2));
+  $('#prLight').disabled=!(n>=3);
+  if(n===0)$('#prRes').innerHTML='';
+  else if(n<5)$('#prRes').innerHTML='<b>ماذا تلاحظ؟</b> يتعكر المحلول ويظهر مسحوق أبيض.';
+  else $('#prRes').innerHTML='<p style="margin:0 0 .4rem"><b>ماذا تلاحظ؟</b> يتكوّن راسب أبيض. <b>ماذا تستنتج؟</b> عند إضافة محلول نترات الفضة إلى محلول كلوريد الصوديوم يحدث تفاعل إحلال مزدوج، فيتكون نترات الصوديوم، وملح كلوريد الفضة <span class="eq">AgCl</span> الذي <b>لا يذوب</b> في الماء فيترسب كراسب أبيض.</p><p style="margin:0">يتحول هذا الراسب إلى اللون البنفسجي بعد فترة من تعرضه للضوء.</p>';
+ }
+ $('#prAdd').addEventListener('click',function(){
+  if(busy||n>=5)return;busy=true;drop.setAttribute('opacity',1);
+  animate(450,function(t){drop.setAttribute('cy',lerp(40,150,t));},function(){drop.setAttribute('opacity',0);n++;busy=false;show();});
+ });
+ $('#prLight').addEventListener('click',function(){
+  if(lit)return;lit=true;
+  animate(2200,function(t){var c=mix('#f7f7f4','#8466b4',t);bottom.setAttribute('fill',c);cloud.setAttribute('fill',mix('#ffffff','#a58ccc',t));});
+ });
+ $('#prReset').addEventListener('click',function(){n=0;lit=false;bottom.setAttribute('fill','#f7f7f4');cloud.setAttribute('fill','#ffffff');show();});
+ show();
+})();
+mcq($('#qPrecip'),{t:'لديك أنبوبتا اختبار بكل منهما محلول نترات الفضة. أُضيف محلول ملح الطعام إلى الأولى، وقطعة من الألومنيوم إلى الثانية. ما نوع التفاعل في كل أنبوبة؟',o:['الأولى: إحلال مزدوج (راسب أبيض) · الثانية: إحلال بسيط','الأولى: إحلال بسيط · الثانية: إحلال مزدوج','كلتاهما اتحاد مباشر','لا يحدث تفاعل في أي منهما'],a:0,why:'مع ملح الطعام تتبادل الأيونات مواضعها وتترسب AgCl (إحلال مزدوج). أما الألومنيوم فعنصر أنشط من الفضة، فيحل محلها في محلول ملحها (إحلال بسيط).',hint:'في أي أنبوبة يحل عنصر محل عنصر؟ وفي أيها تتبادل الأيونات الشركاء؟'});
+
+/* ---------- 7. redox ---------- */
+(function(){
+ var svg=$('#rxSvg'),range=$('#rxRange'),anim=null;
+ el('text',{x:140,y:30,'text-anchor':'middle',class:'lbl'},svg).textContent='ذرة خارصين';
+ el('text',{x:460,y:30,'text-anchor':'middle',class:'lbl'},svg).textContent='أيون نحاس في المحلول';
+ var zn=el('circle',{cx:140,cy:130,r:44,fill:'#8e98a6',stroke:'rgba(0,0,0,.3)','stroke-width':2},svg);
+ var cu=el('circle',{cx:460,cy:130,r:44,fill:'#3a8fe0',stroke:'rgba(0,0,0,.3)','stroke-width':2},svg);
+ var znT=el('text',{x:140,y:130,'text-anchor':'middle','dominant-baseline':'central','font-size':26,'font-weight':700,fill:'#fff'},svg);
+ var cuT=el('text',{x:460,y:130,'text-anchor':'middle','dominant-baseline':'central','font-size':26,'font-weight':700,fill:'#fff'},svg);
+ var zq=el('text',{x:140,y:196,'text-anchor':'middle',class:'lbl'},svg),cq=el('text',{x:460,y:196,'text-anchor':'middle',class:'lbl'},svg);
+ var path=el('path',{d:'M184 112 Q300 40 416 112',fill:'none',stroke:'var(--line)','stroke-width':2,'stroke-dasharray':'5 5'},svg);
+ var e1=el('circle',{r:9,fill:'#FFC531',stroke:'#7a5a00','stroke-width':1.5},svg),e2=el('circle',{r:9,fill:'#FFC531',stroke:'#7a5a00','stroke-width':1.5},svg);
+ var ee1=el('text',{'text-anchor':'middle','dominant-baseline':'central','font-size':10,'font-weight':700,fill:'#4a3500'},svg),ee2=el('text',{'text-anchor':'middle','dominant-baseline':'central','font-size':10,'font-weight':700,fill:'#4a3500'},svg);
+ ee1.textContent='e⁻';ee2.textContent='e⁻';
+ var tag=el('text',{x:300,y:240,'text-anchor':'middle',class:'lbl'},svg);
+ function bez(t){var x=(1-t)*(1-t)*184+2*(1-t)*t*300+t*t*416,y=(1-t)*(1-t)*112+2*(1-t)*t*40+t*t*112;return [x,y];}
+ function ch(q){return q;}
+ function draw(){
+  var p=range.value/100,t1=Math.min(1,p/.5),t2=Math.max(0,Math.min(1,(p-.5)/.5));
+  var a=bez(t1),b=bez(t2),sx=184,sy=148;
+  if(t1<=0){e1.setAttribute('cx',184);e1.setAttribute('cy',112);}else{e1.setAttribute('cx',a[0]);e1.setAttribute('cy',a[1]);}
+  if(t2<=0){e2.setAttribute('cx',184);e2.setAttribute('cy',150);}else{var bb=bez(t2);e2.setAttribute('cx',bb[0]);e2.setAttribute('cy',bb[1]+(t2>=1?38:0)*0+38*(1-Math.sin(Math.PI*t2))*0);}
+  if(t2>=1){e2.setAttribute('cy',148);e2.setAttribute('cx',416);}
+  if(t1>=1){e1.setAttribute('cx',416);e1.setAttribute('cy',112);}
+  ee1.setAttribute('x',e1.getAttribute('cx'));ee1.setAttribute('y',e1.getAttribute('cy'));ee2.setAttribute('x',e2.getAttribute('cx'));ee2.setAttribute('y',e2.getAttribute('cy'));
+  var lost=p>=1?2:(p>=.5?1:0);
+  znT.textContent=lost===0?'Zn':(lost===1?'Zn':'Zn');
+  zq.textContent='شحنتها: '+(lost===0?'0':lost+'+')+(lost===2?'  (فقدت إلكترونين)':(lost===1?'  (فقدت إلكترونًا)':''));
+  cuT.textContent='Cu';cq.textContent='شحنته: '+(lost===0?'2+':lost===1?'1+':'0')+(lost===2?'  (اكتسب إلكترونين)':(lost===1?'  (اكتسب إلكترونًا)':''));
+  zn.setAttribute('r',lerp(44,36,lost/2));zn.setAttribute('fill',lost===2?'#c7ced8':'#8e98a6');
+  cu.setAttribute('fill',lost===2?'#c8733a':(lost===1?'#7b95c0':'#3a8fe0'));
+  var ox=$('#rxOx'),rd=$('#rxRd');ox.style.outline=lost>=1?'3px solid var(--yellow)':'none';rd.style.outline=lost>=1?'3px solid var(--blue)':'none';
+  tag.textContent=lost===2?'تأكسد الخارصين (فقد) واختُزل النحاس (اكتسب) في اللحظة نفسها':(lost===0?'قبل التفاعل':'الإلكترونات في الطريق…');
+  if(lost===2)markRx();
+ }
+ var rxSeen=false;function markRx(){rxSeen=true;}
+ range.addEventListener('input',function(){if(anim)anim.cancel();draw();});
+ $('#rxPlay').addEventListener('click',function(){if(anim)anim.cancel();range.value=0;anim=animate(3200,function(t){range.value=t*100;draw();});});
+ $('#rxReset').addEventListener('click',function(){if(anim)anim.cancel();range.value=0;draw();});
+ draw();
+ window.__rxSeen=function(){return rxSeen;};
+})();
+(function(){
+ var EQS={
+  br:{n:'Mg + Br₂',eq:'Mg<sub>(s)</sub> + Br<sub>2(l)</sub> → MgBr<sub>2(s)</sub>',sp:['Mg','Br<sub>2</sub>'],ans:{ox:0,rd:1,oa:1,ra:0},ex:{ox:'يفقد المغنسيوم إلكترونين ليصبح <span class="eq">Mg<sup>2+</sup></span>: تأكسد.',rd:'يكتسب البروم الإلكترونين ليصبح <span class="eq">Br<sup>−</sup></span>: اختُزل.',oa:'المادة التي تكتسب إلكترونات هي العامل المؤكسد: البروم.',ra:'المادة التي تفقد إلكترونات هي العامل المختزل: المغنسيوم.'}},
+  hcl:{n:'Mg + HCl',eq:'Mg<sub>(s)</sub> + 2HCl<sub>(aq)</sub> → MgCl<sub>2(aq)</sub> + H<sub>2(g)</sub>↑',sp:['Mg','HCl'],ans:{ox:0,rd:1,oa:1,ra:0},ex:{ox:'تفقد ذرة المغنسيوم إلكترونين وتتحول إلى أيون <span class="eq">Mg<sup>2+</sup></span>: تأكسد.',rd:'تكتسب أيونات الهيدروجين <span class="eq">H<sup>+</sup></span> في الحمض الإلكترونات وتتحول إلى غاز <span class="eq">H<sub>2</sub></span>: اختُزل.',oa:'الحمض هو الذي يكتسب الإلكترونات: عامل مؤكسد.',ra:'المغنسيوم يفقد الإلكترونات: عامل مختزل.'}},
+  zn:{n:'Zn + CuSO₄',eq:'Zn<sub>(s)</sub> + CuSO<sub>4(aq)</sub> → ZnSO<sub>4(aq)</sub> + Cu<sub>(s)</sub>↓',sp:['Zn','CuSO<sub>4</sub>'],ans:{ox:0,rd:1,oa:1,ra:0},ex:{ox:'تفقد ذرة الخارصين إلكترونين: تأكسد.',rd:'يكتسب أيون النحاس <span class="eq">Cu<sup>2+</sup></span> الإلكترونين: اختُزل.',oa:'كبريتات النحاس تكتسب الإلكترونات: عامل مؤكسد.',ra:'الخارصين يفقد الإلكترونات: عامل مختزل.'}}
+ };
+ var Q=[['ox','ما المادة التي حدث لها <b>تأكسد</b>؟'],['rd','ما المادة التي حدث لها <b>اختزال</b>؟'],['oa','ما المادة التي تعمل كـ<b>عامل مؤكسد</b>؟'],['ra','ما المادة التي تعمل كـ<b>عامل مختزل</b>؟']];
+ var tabs=$('#rxTabs'),qs=$('#rxQs'),eqb=$('#rxEq'),solved={},cur='br';
+ Object.keys(EQS).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed',k==='br'?'true':'false');b.innerHTML='<span class="eq">'+EQS[k].n+'</span>';b.addEventListener('click',function(){cur=k;$$('button',tabs).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.k===k?'true':'false');});render();});tabs.appendChild(b);});
+ function render(){
+  var D=EQS[cur];eqb.innerHTML='<span class="eq">'+D.eq+'</span>';qs.innerHTML='';var cnt=0;solved[cur]=solved[cur]||{};
+  Q.forEach(function(q){
+   var host=document.createElement('div');var ok=solved[cur][q[0]];
+   host.innerHTML='<div style="font-weight:600;margin-bottom:.3rem">'+q[1]+'</div><div class="row"></div><div class="fb"></div>';
+   var row=$('.row',host),fb=$('.fb',host);
+   D.sp.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='btn';b.innerHTML='<span class="eq">'+s+'</span>';
+    b.addEventListener('click',function(){if(solved[cur][q[0]])return;
+     if(i===D.ans[q[0]]){solved[cur][q[0]]=1;b.classList.add('primary');fb.className='fb good';fb.innerHTML='<b>صحيح.</b> '+D.ex[q[0]];$$('.btn',row).forEach(function(x){x.disabled=true;});check();}
+     else{fb.className='fb bad';fb.innerHTML='<b>ليست هذه.</b> تذكّر: الأكسدة فقد إلكترونات والاختزال اكتساب إلكترونات؛ والعامل المختزل هو الذي يفقد، والمؤكسد هو الذي يكتسب.';}
+    });row.appendChild(b);if(ok&&i===D.ans[q[0]]){b.classList.add('primary');}if(ok)b.disabled=true;});
+   if(ok){fb.className='fb good';fb.innerHTML='<b>صحيح.</b> '+D.ex[q[0]];}
+   qs.appendChild(host);
+  });
+ }
+ function check(){var any=Object.keys(solved).some(function(k){return Object.keys(solved[k]).length===4;});if(any)markDone('redox');}
+ render();
+})();
+
+/* ---------- 8. check ---------- */
+(function(){
+ var ITEMS=[
+  ['2Mg<sub>(s)</sub> + O<sub>2(g)</sub> → 2MgO<sub>(s)</sub>',0,'مادتان تتحدان لتكوين مركب واحد جديد.'],
+  ['CaCO<sub>3(s)</sub> → CaO<sub>(s)</sub> + CO<sub>2(g)</sub>',1,'مركب واحد يتفكك بالتسخين إلى مادتين أبسط.'],
+  ['Mg<sub>(s)</sub> + 2HCl<sub>(aq)</sub> → MgCl<sub>2(aq)</sub> + H<sub>2(g)</sub>',2,'المغنسيوم (عنصر) يحل محل الهيدروجين في الحمض.'],
+  ['NaOH<sub>(aq)</sub> + HCl<sub>(aq)</sub> → NaCl<sub>(aq)</sub> + H<sub>2</sub>O<sub>(l)</sub>',3,'مركبان أيونيان يتبادلان الأيونات (تفاعل التعادل).'],
+  ['Zn<sub>(s)</sub> + CuSO<sub>4(aq)</sub> → ZnSO<sub>4(aq)</sub> + Cu<sub>(s)</sub>',2,'عنصر (خارصين) يحل محل عنصر (نحاس) في محلول ملحه.'],
+  ['2HgO<sub>(s)</sub> → 2Hg<sub>(l)</sub> + O<sub>2(g)</sub>',1,'مركب واحد ينحل بالحرارة إلى زئبق وأكسجين.'],
+  ['AgNO<sub>3(aq)</sub> + NaCl<sub>(aq)</sub> → NaNO<sub>3(aq)</sub> + AgCl<sub>(s)</sub>',3,'تبادل الأيونات مع تكوّن راسب أبيض (ترسيب).'],
+  ['2Na<sub>(s)</sub> + 2H<sub>2</sub>O<sub>(l)</sub> → 2NaOH<sub>(aq)</sub> + H<sub>2(g)</sub>',2,'الصوديوم يحل محل الهيدروجين في الماء.']
+ ];
+ var NAMES=['اتحاد مباشر','انحلال','إحلال بسيط','إحلال مزدوج'];
+ var host=$('#deck'),i=0,score=0,first=true;
+ function show(){
+  if(i>=ITEMS.length){host.innerHTML='<div class="big">أنهيت البطاقات: <b>'+score+'</b> من '+ITEMS.length+' من أول محاولة.</div><div class="row" style="justify-content:center"><button type="button" class="btn" id="deckAgain">أعد المحاولة</button></div>';if(score>=6)markDone('classify');$('#deckAgain').addEventListener('click',function(){i=0;score=0;show();});return;}
+  var it=ITEMS[i];first=true;
+  host.innerHTML='<div class="qt" style="font-weight:600">البطاقة '+(i+1)+' من '+ITEMS.length+': ما نوع هذا التفاعل؟</div><div class="eqbox big"><span class="eq">'+it[0]+'</span></div><div class="cols4"></div><div class="fb"></div><div class="row" style="margin-top:.6rem"><button type="button" class="btn primary" id="deckNext" hidden>التالي</button></div>';
+  var row=$('.cols4',host),fb=$('.fb',host);
+  NAMES.forEach(function(n,k){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=n;
+   b.addEventListener('click',function(){
+    if(k===it[1]){b.classList.add('right');fb.className='fb good';fb.innerHTML='<b>صحيح.</b> '+it[2];if(first)score++;$$('.opt',row).forEach(function(x){x.disabled=true;});$('#deckNext').hidden=false;}
+    else{first=false;b.classList.add('wrong');b.disabled=true;fb.className='fb bad';fb.innerHTML='<b>ليست هذه.</b> انظر إلى ما يحدث للذرات: هل تتحد؟ هل يتفكك مركب؟ هل يحل عنصر محل عنصر؟ هل تتبادل أيونات الشركاء؟';}
+   });row.appendChild(b);});
+  $('#deckNext').addEventListener('click',function(){i++;show();});
+ }
+ show();
+})();
+
+function orderEx(host,o){
+ var picked=[],order=o.items.slice().sort(function(){return Math.random()-.5;});
+ host.innerHTML='<div class="qt" style="font-weight:600;margin-bottom:.5rem">'+o.prompt+'</div><div class="chipsrow" id="c"></div><div class="out" style="margin-top:.6rem;min-height:3rem" id="s" data-empty="اضغط على العناصر بالترتيب."></div><div class="fb"></div><div class="row" style="margin-top:.6rem"><button type="button" class="btn primary" id="chk">تحقق</button><button type="button" class="btn" id="rst">ابدأ من جديد</button></div>';
+ var c=$('#c',host),s=$('#s',host),fb=$('.fb',host);
+ function render(){c.innerHTML='';order.forEach(function(it){var b=document.createElement('button');b.type='button';b.className='btn';b.innerHTML=it.l;b.disabled=picked.indexOf(it.id)>-1;b.addEventListener('click',function(){picked.push(it.id);render();});c.appendChild(b);});
+  s.innerHTML=picked.map(function(id,i){var it=o.items.filter(function(x){return x.id===id;})[0];return (i+1)+'. '+it.l;}).join(' ← ');}
+ $('#chk',host).addEventListener('click',function(){
+  if(picked.length<o.items.length){fb.className='fb bad';fb.innerHTML='<b>لم تكتمل.</b> رتّب كل العناصر أولًا.';return;}
+  var ok=picked.join()===o.answer.join();
+  if(ok){fb.className='fb good';fb.innerHTML='<b>ترتيب صحيح.</b> '+o.why;if(o.done)o.done();}
+  else{fb.className='fb bad';fb.innerHTML='<b>الترتيب غير صحيح.</b> '+o.hint;}
+ });
+ $('#rst',host).addEventListener('click',function(){picked=[];fb.className='fb';fb.innerHTML='';render();});
+ render();
+}
+orderEx($('#ord1'),{prompt:'رتّب الفلزات من الأكثر نشاطًا إلى الأقل نشاطًا:',items:[{id:'Cu',l:'نحاس Cu'},{id:'Mg',l:'مغنسيوم Mg'},{id:'Fe',l:'حديد Fe'},{id:'Zn',l:'خارصين Zn'}],answer:['Mg','Zn','Fe','Cu'],why:'هذا هو ترتيب متسلسلة النشاط: <span class="eq">Mg &gt; Zn &gt; Fe &gt; Cu</span>.',hint:'استعن بمتسلسلة النشاط في قسم الإحلال البسيط، وتذكّر أن الأنشط يتقدم.',done:function(){markDone('order');}});
+orderEx($('#ord2'),{prompt:'أنابيب بها كتل متساوية من Zn وPb وMg، وأُضيف حجم متساوٍ من الحمض المخفف إلى كلٍّ منها. رتّبها من الأكبر إلى الأقل كمية للغاز المتصاعد بعد دقيقة:',items:[{id:'Pb',l:'رصاص Pb'},{id:'Mg',l:'مغنسيوم Mg'},{id:'Zn',l:'خارصين Zn'}],answer:['Mg','Zn','Pb'],why:'كلما كان الفلز أنشط تفاعل أسرع مع الحمض وتصاعد منه هيدروجين أكثر.',hint:'الأنشط يتفاعل أسرع فيُنتج غازًا أكثر في الزمن نفسه.'});
+
+var QUIZ=[
+ {t:'احتراق سلك تنظيف الأواني المصنوع من الحديد (الصوف الفولاذي) في الهواء الجوي يُعد أحد تفاعلات:',o:['الاتحاد المباشر','الانحلال الحراري','الإحلال البسيط','الإحلال المزدوج'],a:0,why:'الحديد يتحد مع أكسجين الهواء فيتكوّن مركب جديد هو أكسيد الحديد المغناطيسي.',hint:'ما الذي يتحد مع الحديد هنا؟ وكم مادة ناتجة؟'},
+ {t:'لديك تفاعلان: (X) <span class="eq">2Na + 2H<sub>2</sub>O → 2NaOH + H<sub>2</sub>↑</span> و(Y) <span class="eq">NaOH + HCl → NaCl + H<sub>2</sub>O</span>. أي مما يلي صحيح؟',o:['التفاعلان من تفاعلات الإحلال البسيط','التفاعلان من تفاعلات الإحلال المزدوج','التفاعل (X) إحلال بسيط، والتفاعل (Y) إحلال مزدوج','التفاعل (X) إحلال مزدوج، والتفاعل (Y) إحلال بسيط'],a:2,why:'في (X) يحل الصوديوم (عنصر) محل الهيدروجين في الماء. وفي (Y) يتبادل مركبان أيونيان الأيونات.',hint:'ابحث عن عنصر منفرد في المتفاعلات: وجوده يدل على إحلال بسيط.'},
+ {t:'ما الغاز المتصاعد عند تسخين أكسيد الزئبق الأحمر؟',o:['الأكسجين','الهيدروجين','ثاني أكسيد الكربون','النيتروجين'],a:0,why:'<span class="eq">2HgO → 2Hg + O<sub>2</sub>↑</span>: يتفكك المركب إلى زئبق وغاز الأكسجين.',hint:'انظر إلى معادلة الانحلال في تجربة الانحلال.'},
+ {t:'عند غمر ساق من الخارصين في محلول كبريتات النحاس، فإن الخارصين:',o:['يتأكسد','يُختزل','يصبح أزرق اللون','يترسب في المحلول'],a:0,why:'الخارصين يفقد إلكترونين ويتحول إلى <span class="eq">Zn<sup>2+</sup></span>: هذه هي الأكسدة، فهو العامل المختزل.',hint:'هل يفقد الخارصين إلكترونات أم يكتسبها؟'},
+ {t:'لماذا لا تتفاعل الفضة مع حمض الهيدروكلوريك المخفف؟',o:['لأنها تلي الهيدروجين في المتسلسلة فلا تستطيع أن تحل محله','لأنها تسبق الهيدروجين في المتسلسلة','لأن الأحماض لا تتفاعل مع الفلزات','لأنها تحتاج إلى ماء ساخن'],a:0,why:'الفلزات التي تلي الهيدروجين في المتسلسلة (كالفضة) لا تحل محل هيدروجين الحمض.',hint:'قارن موقع الفضة بموقع الهيدروجين في المتسلسلة.'},
+ {t:'وُضعت قطعة من النحاس في محلول كبريتات الخارصين. ماذا يحدث؟',o:['لا يحدث تفاعل لأن النحاس أقل نشاطًا من الخارصين','يحل النحاس محل الخارصين ويترسب الخارصين','يتصاعد غاز الهيدروجين','يتحول المحلول إلى اللون الأزرق وتتكون فقاعات'],a:0,why:'الفلز الأقل نشاطًا لا يحل محل الفلز الأنشط في محلول ملحه.',hint:'من الأنشط في المتسلسلة: النحاس أم الخارصين؟'},
+ {t:'عند تفاعل المغنسيوم مع البروم: <span class="eq">Mg + Br<sub>2</sub> → MgBr<sub>2</sub></span>. ما العامل المؤكسد؟',o:['البروم <span class="eq">Br<sub>2</sub></span>','المغنسيوم <span class="eq">Mg</span>','ناتج التفاعل <span class="eq">MgBr<sub>2</sub></span>','لا يوجد عامل مؤكسد'],a:0,why:'البروم يكتسب الإلكترونات (يُختزل)، فهو العامل المؤكسد. أما المغنسيوم فيفقدها فهو العامل المختزل.',hint:'العامل المؤكسد هو المادة التي تكتسب الإلكترونات.'},
+ {t:'ما الذي يدل على حدوث تفاعل ترسيب عند خلط محلولين؟',o:['تكوّن مادة صلبة غير ذائبة (راسب) في المحلول','تصاعد غاز فقط','عدم حدوث أي تغيير','انخفاض كتلة المحلول'],a:0,why:'في تفاعلات الترسيب يتكوّن ملح لا يذوب في الماء فيترسب، كما في كلوريد الفضة الأبيض.',hint:'تذكّر ما شاهدته في أنبوبة كلوريد الصوديوم مع نترات الفضة.'},
+ {t:'لماذا تُضاف كربونات الصوديوم في محطات معالجة المياه العسرة؟',o:['لتترسب أيونات الكالسيوم والمغنسيوم على هيئة رواسب كربونات صلبة غير ذائبة','لتزيد ذوبان أملاح الكالسيوم في الماء','لتجعل الماء حمضيًا','لتحول الماء إلى غاز'],a:0,why:'ترتبط أيونات الكالسيوم والمغنسيوم بأيونات الكربونات فتتكون رواسب يسهل التخلص منها.',hint:'ما نوع التفاعل الذي يُكوّن مادة صلبة غير ذائبة؟'}
+];
+(function(){
+ var host=$('#quizList'),n=0,ft=0,ans=0;
+ function score(){$('#scoreBox').innerHTML='<b>إجاباتك:</b> '+ans+' من '+QUIZ.length+' · صحيحة من أول محاولة: '+ft;}
+ QUIZ.forEach(function(q,i){var d=document.createElement('div');host.appendChild(d);mcq(d,q,function(f){ans++;if(f)ft++;score();});});
+ score();
+})();
+})();
+</script>
+
+</body></html>
